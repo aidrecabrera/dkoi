@@ -24,6 +24,12 @@ jobs:
           python-version: ${{ matrix.python }}
       # the MQTT TLS tests run a real broker; they are skipped where it is missing
       - run: sudo apt-get update && sudo apt-get install -y mosquitto
+      # Ubuntu 26.04 confines /usr/sbin/mosquitto to configs in /etc/mosquitto;
+      # the tests start brokers from temporary configs
+      - run: |
+          if [ -f /etc/apparmor.d/mosquitto ]; then
+            sudo apparmor_parser -R /etc/apparmor.d/mosquitto
+          fi
       - run: make sync
       - run: make check
       - run: uv run dkoi validate schemas
@@ -74,6 +80,12 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       # the MQTT samples run a real broker and its clients
       - run: sudo apt-get update && sudo apt-get install -y mosquitto mosquitto-clients
+      # Ubuntu 26.04 confines /usr/sbin/mosquitto to configs in /etc/mosquitto;
+      # the tests start brokers from temporary configs
+      - run: |
+          if [ -f /etc/apparmor.d/mosquitto ]; then
+            sudo apparmor_parser -R /etc/apparmor.d/mosquitto
+          fi
       - run: make sync
       # fails when a sample's documented output or exit status changes
       - run: make docs-samples
