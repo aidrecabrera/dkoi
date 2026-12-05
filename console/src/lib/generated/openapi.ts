@@ -638,11 +638,7 @@ export const openapiContract = {
 						"description": "Successful Response",
 						"content": {
 							"application/json": {
-								"schema": {
-									"additionalProperties": true,
-									"type": "object",
-									"title": "Response Pause Clock Pause Post"
-								}
+								"schema": {}
 							}
 						}
 					}
@@ -731,7 +727,7 @@ export const openapiContract = {
 		"/health": {
 			"get": {
 				"summary": "Health",
-				"description": "ok when every transport that connects is up, degraded otherwise; with the counters of each.",
+				"description": "ok when the clock runs and every transport that connects is up, degraded otherwise.",
 				"operationId": "health_health_get",
 				"responses": {
 					"200": {
