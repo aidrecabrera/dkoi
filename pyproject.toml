@@ -102,6 +102,8 @@ include = [
     "LICENSE",
     "pyproject.toml",
 ]
+# uv build makes the wheel from the sdist, so the ignored console build must ship here too
+artifacts = ["src/dkoi/ui/**"]
 
 [tool.mypy]
 strict = true
