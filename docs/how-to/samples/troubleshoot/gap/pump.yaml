@@ -1,0 +1,8 @@
+schema: dkoi.device/v1
+id: pump_03
+interval: 1s
+telemetry:
+  temp:
+    type: float
+    generator: constant
+    initial: 20.0

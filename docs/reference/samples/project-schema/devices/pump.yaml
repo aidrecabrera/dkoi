@@ -1,0 +1,45 @@
+id: industrial_pump_01
+interval: 1.0
+
+telemetry:
+  room_temperature:
+    type: float
+    generator: target_walk
+    min: 10.0
+    max: 40.0
+    speed: 0.5
+    initial: 22.0
+
+  compressor_vibration:
+    type: float
+    generator: sine_wave
+    amplitude: 2.5
+    frequency: 0.05  # one cycle per 20 s; a 1 s tick cannot sample above 0.5 Hz
+    noise: 0.1
+    active_only: true
+
+  status:
+    type: enum
+    generator: state_machine
+    states: [RUNNING, IDLE, FAULT]
+    # moves per second, so the dwell times hold at the 0.25 s tick of the project
+    rates:
+      RUNNING: {IDLE: 0.2, FAULT: 0.04}
+      IDLE: {RUNNING: 2.8}
+      FAULT: {}
+    initial: IDLE
+
+controls:
+  temperature_setpoint:
+    type: float
+    targets: room_temperature.target
+
+  compressor_state:
+    type: enum
+    allowed: ["ON", "OFF"]
+    targets: compressor_vibration.active
+
+metadata:
+  firmware_version: "1.4.2"
+  serial_number: "faker:ean13"
+  mac_address: "faker:mac_address"

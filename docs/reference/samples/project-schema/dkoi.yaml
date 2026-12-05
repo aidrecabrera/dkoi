@@ -1,0 +1,25 @@
+schema: dkoi.project/v1
+name: factory-floor
+runtime:
+  seed: 42
+  tick: 250ms
+profiles:
+  active: industrial
+devices:
+  path: ./devices
+transports:
+  mqtt:
+    enabled: true
+    url: mqtt://broker.local:1883
+    topic_prefix: factory
+    telemetry_topic: "{prefix}/{site}/{line}/{device}/telemetry"
+    qos: 1
+  file:
+    enabled: true
+    path: telemetry.jsonl
+docs:
+  openapi: true
+  asyncapi: true
+observability:
+  metrics: true
+  logs: json

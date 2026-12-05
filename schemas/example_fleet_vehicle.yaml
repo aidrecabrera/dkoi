@@ -1,0 +1,60 @@
+schema: dkoi.device/v1
+id: fleet_vehicle_01
+interval: 1.0
+
+telemetry:
+  battery_soc:
+    type: float
+    generator: target_walk
+    min: 10.0
+    max: 100.0
+    speed: 0.6
+    initial: 76.0
+
+  tire_pressure_psi:
+    type: float
+    generator: random_walk
+    min: 30.0
+    max: 40.0
+    step: 0.15
+    initial: 35.0
+
+  motor_temperature_c:
+    type: float
+    generator: random_walk
+    min: 40.0
+    max: 95.0
+    step: 0.4
+    initial: 63.0
+
+  ignition_state:
+    type: enum
+    generator: state_machine
+    states: [PARKED, READY, DRIVING, CHARGING]
+    transitions:
+      PARKED: {READY: 0.08}
+      READY: {DRIVING: 0.35, PARKED: 0.08}
+      DRIVING: {READY: 0.12, PARKED: 0.03}
+      CHARGING: {PARKED: 0.5, READY: 0.05}
+    initial: PARKED
+
+  vehicle_class:
+    type: enum
+    generator: constant
+    value: delivery_van
+
+controls:
+  charge_target:
+    type: float
+    targets: battery_soc.target
+
+  ignition_mode:
+    type: enum
+    allowed: [PARKED, READY, DRIVING, CHARGING]
+    targets: ignition_state.current
+
+metadata:
+  fleet_name: city-delivery
+  depot: West Depot
+  region: eu-central-1
+  asset_id: "faker:uuid4"

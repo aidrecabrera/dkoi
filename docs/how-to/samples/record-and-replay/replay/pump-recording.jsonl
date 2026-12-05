@@ -1,0 +1,5 @@
+{"ts":1793559186.574845,"device":"pump_01","telemetry":{"pressure":4.5,"vibration":0.0,"running":true,"motor_load":60.0}}
+{"ts":1793559186.574845,"device":"pump_01","telemetry":{"pressure":4.5,"vibration":0.0,"running":true,"motor_load":60.0}}
+{"ts":1793559187.6486528,"device":"pump_01","telemetry":{"pressure":4.5055770719383155,"vibration":0.8004524500836124,"running":true,"motor_load":61.60090490016722}}
+{"ts":1793559188.6499026,"device":"pump_01","telemetry":{"pressure":4.5094588485665605,"vibration":0.47650411561914163,"running":true,"motor_load":60.953008231238286}}
+{"ts":1793559189.6509793,"device":"pump_01","telemetry":{"pressure":4.515687182708194,"vibration":-0.4254987038509083,"running":false,"motor_load":39.14900259229818}}

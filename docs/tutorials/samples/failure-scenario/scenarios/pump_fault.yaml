@@ -1,0 +1,35 @@
+schema: dkoi.scenario/v1
+name: pump_fault
+
+timeline:
+  - at: 1s
+    set:
+      pump_01.status: FAULT
+
+  - at: 3s
+    spike:
+      pump_01.temperature_c:
+        value: 110.0
+        duration: 2s
+
+assertions:
+  - at: 0s
+    expect:
+      pump_01.status: RUNNING
+
+  - at: 1s
+    expect:
+      pump_01.status: FAULT
+
+  - at: 2s
+    expect:
+      pump_01.status: FAULT
+
+  - at: 3s
+    expect:
+      pump_01.temperature_c: 110.0
+      pump_01.status: FAULT
+
+  - at: 5s
+    expect:
+      pump_01.temperature_c: 45.0

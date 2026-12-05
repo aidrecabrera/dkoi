@@ -1,0 +1,5 @@
+schema: dkoi.scenario/v1
+name: twice
+include:
+  - {scenario: raise, at: 10s, as: first, params: {to: 8}}
+  - {scenario: raise, at: 20s, as: second, params: {to: 9}}

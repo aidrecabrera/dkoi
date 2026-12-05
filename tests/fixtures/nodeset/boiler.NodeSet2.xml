@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sample information model for dkoi's NodeSet2 import tests: one boiler in a plant folder. -->
+<UANodeSet xmlns="http://opcfoundation.org/UA/2011/03/UANodeSet.xsd" xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">
+  <NamespaceUris><Uri>urn:example:boiler</Uri></NamespaceUris>
+  <Aliases>
+    <Alias Alias="Boolean">i=1</Alias>
+    <Alias Alias="UInt32">i=7</Alias>
+    <Alias Alias="Float">i=10</Alias>
+    <Alias Alias="Double">i=11</Alias>
+    <Alias Alias="String">i=12</Alias>
+    <Alias Alias="LocalizedText">i=21</Alias>
+    <Alias Alias="Range">i=884</Alias>
+    <Alias Alias="EUInformation">i=887</Alias>
+    <Alias Alias="Organizes">i=35</Alias>
+    <Alias Alias="HasTypeDefinition">i=40</Alias>
+    <Alias Alias="HasProperty">i=46</Alias>
+    <Alias Alias="HasComponent">i=47</Alias>
+  </Aliases>
+  <UAObject NodeId="ns=1;i=1000" BrowseName="1:Plant">
+    <DisplayName>Plant</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=61</Reference>
+      <Reference ReferenceType="Organizes" IsForward="false">i=85</Reference>
+    </References>
+  </UAObject>
+  <UAObject NodeId="ns=1;i=1001" BrowseName="1:Boiler1" ParentNodeId="ns=1;i=1000">
+    <DisplayName>Boiler1</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=58</Reference>
+      <Reference ReferenceType="Organizes" IsForward="false">ns=1;i=1000</Reference>
+    </References>
+  </UAObject>
+  <UAVariable NodeId="ns=1;i=1002" BrowseName="1:Temperature" ParentNodeId="ns=1;i=1001" DataType="Double" AccessLevel="1">
+    <DisplayName>Temperature</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=2368</Reference>
+      <Reference ReferenceType="HasComponent" IsForward="false">ns=1;i=1001</Reference>
+      <Reference ReferenceType="HasProperty">ns=1;i=1003</Reference>
+      <Reference ReferenceType="HasProperty">ns=1;i=1004</Reference>
+    </References>
+    <Value><uax:Double>72.5</uax:Double></Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1003" BrowseName="EngineeringUnits" ParentNodeId="ns=1;i=1002" DataType="EUInformation">
+    <DisplayName>EngineeringUnits</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+      <Reference ReferenceType="HasProperty" IsForward="false">ns=1;i=1002</Reference>
+    </References>
+    <Value>
+      <uax:ExtensionObject>
+        <uax:TypeId><uax:Identifier>i=888</uax:Identifier></uax:TypeId>
+        <uax:Body>
+          <uax:EUInformation>
+            <uax:NamespaceUri>http://www.opcfoundation.org/UA/units/un/cefact</uax:NamespaceUri>
+            <uax:UnitId>4408652</uax:UnitId>
+            <uax:DisplayName><uax:Locale>en</uax:Locale><uax:Text>degC</uax:Text></uax:DisplayName>
+            <uax:Description><uax:Locale>en</uax:Locale><uax:Text>degree Celsius</uax:Text></uax:Description>
+          </uax:EUInformation>
+        </uax:Body>
+      </uax:ExtensionObject>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1004" BrowseName="EURange" ParentNodeId="ns=1;i=1002" DataType="Range">
+    <DisplayName>EURange</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+      <Reference ReferenceType="HasProperty" IsForward="false">ns=1;i=1002</Reference>
+    </References>
+    <Value>
+      <uax:ExtensionObject>
+        <uax:TypeId><uax:Identifier>i=885</uax:Identifier></uax:TypeId>
+        <uax:Body><uax:Range><uax:Low>0</uax:Low><uax:High>150</uax:High></uax:Range></uax:Body>
+      </uax:ExtensionObject>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1005" BrowseName="1:Pressure" ParentNodeId="ns=1;i=1001" DataType="Float" AccessLevel="1">
+    <DisplayName>Pressure</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+      <Reference ReferenceType="HasComponent" IsForward="false">ns=1;i=1001</Reference>
+    </References>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1006" BrowseName="1:Running" ParentNodeId="ns=1;i=1001" DataType="Boolean" AccessLevel="1">
+    <DisplayName>Running</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=2373</Reference>
+      <Reference ReferenceType="HasComponent" IsForward="false">ns=1;i=1001</Reference>
+      <Reference ReferenceType="HasProperty">ns=1;i=1007</Reference>
+      <Reference ReferenceType="HasProperty">ns=1;i=1008</Reference>
+    </References>
+    <Value><uax:Boolean>true</uax:Boolean></Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1007" BrowseName="TrueState" ParentNodeId="ns=1;i=1006" DataType="LocalizedText">
+    <DisplayName>TrueState</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+      <Reference ReferenceType="HasProperty" IsForward="false">ns=1;i=1006</Reference>
+    </References>
+    <Value><uax:LocalizedText><uax:Locale>en</uax:Locale><uax:Text>Firing</uax:Text></uax:LocalizedText></Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1008" BrowseName="FalseState" ParentNodeId="ns=1;i=1006" DataType="LocalizedText">
+    <DisplayName>FalseState</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+      <Reference ReferenceType="HasProperty" IsForward="false">ns=1;i=1006</Reference>
+    </References>
+    <Value><uax:LocalizedText><uax:Locale>en</uax:Locale><uax:Text>Off</uax:Text></uax:LocalizedText></Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1009" BrowseName="1:Mode" ParentNodeId="ns=1;i=1001" DataType="UInt32" AccessLevel="1">
+    <DisplayName>Mode</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=2376</Reference>
+      <Reference ReferenceType="HasComponent" IsForward="false">ns=1;i=1001</Reference>
+      <Reference ReferenceType="HasProperty">ns=1;i=1010</Reference>
+    </References>
+    <Value><uax:UInt32>1</uax:UInt32></Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1010" BrowseName="EnumStrings" ParentNodeId="ns=1;i=1009" DataType="LocalizedText" ValueRank="1">
+    <DisplayName>EnumStrings</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+      <Reference ReferenceType="HasProperty" IsForward="false">ns=1;i=1009</Reference>
+    </References>
+    <Value>
+      <uax:ListOfLocalizedText>
+        <uax:LocalizedText><uax:Locale>en</uax:Locale><uax:Text>Standby</uax:Text></uax:LocalizedText>
+        <uax:LocalizedText><uax:Locale>en</uax:Locale><uax:Text>Heating</uax:Text></uax:LocalizedText>
+        <uax:LocalizedText><uax:Locale>en</uax:Locale><uax:Text>Purge</uax:Text></uax:LocalizedText>
+      </uax:ListOfLocalizedText>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1011" BrowseName="1:Setpoint" ParentNodeId="ns=1;i=1001" DataType="Double" AccessLevel="3">
+    <DisplayName>Setpoint</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+      <Reference ReferenceType="HasComponent" IsForward="false">ns=1;i=1001</Reference>
+    </References>
+    <Value><uax:Double>80</uax:Double></Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=1012" BrowseName="1:Serial" ParentNodeId="ns=1;i=1001" DataType="String" AccessLevel="1">
+    <DisplayName>Serial</DisplayName>
+    <References>
+      <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+      <Reference ReferenceType="HasComponent" IsForward="false">ns=1;i=1001</Reference>
+    </References>
+    <Value><uax:String>B-0042</uax:String></Value>
+  </UAVariable>
+  <UAMethod NodeId="ns=1;i=1013" BrowseName="1:Reset" ParentNodeId="ns=1;i=1001">
+    <DisplayName>Reset</DisplayName>
+    <References>
+      <Reference ReferenceType="HasComponent" IsForward="false">ns=1;i=1001</Reference>
+    </References>
+  </UAMethod>
+</UANodeSet>

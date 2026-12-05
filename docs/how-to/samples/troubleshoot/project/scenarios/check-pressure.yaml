@@ -1,0 +1,11 @@
+schema: dkoi.scenario/v1
+name: check-pressure
+seed: 42
+timeline:
+  - at: 1s
+    set:
+      pump_01.pressure: 9.0
+assertions:
+  - at: 2s
+    expect:
+      pump_01.pressure: 9.0

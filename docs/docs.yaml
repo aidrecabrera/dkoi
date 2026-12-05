@@ -1,0 +1,8 @@
+# tech-docs project settings for the dkoi handbook. Every page under docs/ uses them.
+# Build one page:  sh <tech-docs>/scripts/make.sh docs/<folder>/<page>.md
+# Build them all:  make docs
+format: 1
+variant: apollo
+audiences: technical
+styles:
+  technical: technical

@@ -1,0 +1,62 @@
+schema: "dkoi.device/v1"
+id: "pump_station_01"
+kind: "pump"
+site: "building-a"
+area: "ground-floor"
+line: "line-1"
+interval: 1s
+
+telemetry:
+  # docs:omit three telemetry fields, each with its generator parameters
+  flow_rate:
+    type: float
+    generator: random_walk
+    initial: 50.0
+    min: 0.0
+    max: 100.0
+    step: 5.0
+    unit: "L/min"
+
+  pressure:
+    type: float
+    generator: sine_wave
+    amplitude: 10.0
+    frequency: 0.5
+    noise: 0.2
+    unit: "bar"
+
+  status:
+    type: enum
+    generator: state_machine
+    states: [running, idle, fault]
+    transitions:
+      running: {idle: 0.05, fault: 0.02}
+      idle: {running: 0.3}
+      fault: {running: 0.8}
+    initial: idle
+
+
+  # docs:end-omit
+
+controls:
+  set_flow:
+    type: float
+    targets: flow_rate
+    min: 0.0
+    max: 100.0
+
+
+alarms:
+  high_pressure:
+    condition: "pressure > 95"
+    severity: critical
+
+  low_flow:
+    condition: "flow_rate < 10"
+    severity: warning
+
+metadata:
+  # docs:omit serial from the faker provider, location as text
+  serial: "faker:uuid4"
+  location: "Building A"
+  # docs:end-omit

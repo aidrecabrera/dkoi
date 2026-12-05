@@ -1,0 +1,26 @@
+schema: dkoi.scenario/v1
+name: overpressure_is_handled
+observe:
+  alerts:
+    http: {}                          # the system under test posts to /sink/alerts
+  pump_writes:
+    modbus_writes: {device: pump_01}
+timeline:
+  - name: surge
+    at: 5s
+    set:
+      pump_01.pressure.target: 8.6    # above the alarm limit of 8 bar
+assertions:
+  - message: alerts                   # the system under test raised an alert
+    match: {$.device: pump_01, $.level: HIGH}
+    within: 5s
+    after: alarm:pump_01.high_pressure
+  - write: pump_writes                # and lowered the setpoint over Modbus
+    register: {table: holding, address: 0}
+    value: {lt: 8}
+    within: 10s
+    after: alarm:pump_01.high_pressure
+  - within: 10s                       # so the pressure came back down
+    after: alarm:pump_01.high_pressure
+    expect:
+      pump_01.pressure: {lt: 6}

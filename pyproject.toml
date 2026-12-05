@@ -1,0 +1,126 @@
+[project]
+name = "dkoi"
+version = "1.6.0"
+description = "Simulate industrial IoT devices from YAML schemas and export matching contracts"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "aidrecabrera"}]
+requires-python = ">=3.12"
+keywords = ["iot", "simulator", "mqtt", "modbus", "opc-ua", "asyncapi", "testing"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "fastapi>=0.128.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.12.0,<3.0.0",
+    "pyyaml>=6.0.3",
+    "typer>=0.12.5",
+    "aiomqtt>=2.5.1",
+    "cbor2>=5.9.0",
+    "msgpack>=1.1.2",
+    "protobuf>=7.34.1",
+    "faker>=24.14.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "httpx>=0.28.1",
+    "mypy>=1.20.0",
+    "ruff>=0.11.0",
+    "types-pyyaml>=6.0.12.20250915",
+    "pymodbus>=3.9",
+    "jsonschema>=4.23",
+    "grpcio-tools>=1.70",
+]
+opcua = [
+    "asyncua>=2.1.0",
+]
+kafka = [
+    "aiokafka>=0.15.0",
+]
+live = [
+    "pymodbus>=3.9",
+    "httpx>=0.28.1",
+]
+
+pytest = [
+    "pytest>=8.4.2",
+]
+testcontainers = [
+    "testcontainers>=4.8",
+]
+
+[project.entry-points.pytest11]
+# since 1.4: the dkoi_sim fixture; it only defines a fixture, so loading it costs nothing
+dkoi = "dkoi.pytest_plugin"
+
+[project.urls]
+Homepage = "https://github.com/aidrecabrera/dkoi"
+Repository = "https://github.com/aidrecabrera/dkoi"
+Issues = "https://github.com/aidrecabrera/dkoi/issues"
+
+[project.scripts]
+dkoi = "dkoi.shell.cli:entrypoint"
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# core, shell and serializers are the deprecated 1.0 import paths, kept as shims through 1.x
+packages = ["src/dkoi", "src/core", "src/shell", "src/serializers"]
+# since 1.5: the console build, which `npm run build:ui` writes and git ignores, ships when present
+artifacts = ["src/dkoi/ui/**"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# since 1.4: the examples ship in the wheel; `dkoi examples path` prints where
+"schemas" = "dkoi/examples/schemas"
+"examples/sut" = "dkoi/examples/sut"
+"jsonschema" = "dkoi/jsonschema"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src",
+    "tests",
+    "schemas",
+    "examples",
+    "jsonschema",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+warn_return_any = true
+disallow_any_generics = true
+
+# these dependencies ship no type information
+[[tool.mypy.overrides]]
+module = ["aiokafka", "aiokafka.*", "msgpack", "google.protobuf", "google.protobuf.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+extend-select = ["ARG"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

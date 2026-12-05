@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aidrecabrera/dkoi/main/jsonschema/dkoi.device.v1.json",
+  "$defs": {
+    "AlarmConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "title": "Condition",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "deadband": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.5",
+          "title": "Deadband"
+        },
+        "on_delay": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.5",
+          "title": "On Delay"
+        },
+        "off_delay": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.5",
+          "title": "Off Delay"
+        },
+        "latch": {
+          "default": false,
+          "since": "1.5",
+          "title": "Latch",
+          "type": "boolean"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.5",
+          "title": "Priority"
+        }
+      },
+      "required": [
+        "condition",
+        "severity"
+      ],
+      "title": "AlarmConfig",
+      "type": "object"
+    },
+    "BindingsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "modbus": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModbusBindingConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "opcua": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OpcUaBindingConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.5"
+        }
+      },
+      "title": "BindingsConfig",
+      "type": "object"
+    },
+    "ControlConfig": {
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "targets": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Targets"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "allowed": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed"
+        },
+        "effects": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effects"
+        },
+        "event": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        },
+        "bindings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BindingsConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.3"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "ControlConfig",
+      "type": "object"
+    },
+    "GeneratorConfig": {
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "generator": {
+          "title": "Generator",
+          "type": "string"
+        },
+        "initial": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Initial"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "on_missing": {
+          "default": "null",
+          "enum": [
+            "null",
+            "hold",
+            "omit"
+          ],
+          "since": "1.3",
+          "title": "On Missing",
+          "type": "string"
+        },
+        "bindings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BindingsConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.3"
+        },
+        "vary": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.6",
+          "title": "Vary"
+        }
+      },
+      "required": [
+        "type",
+        "generator"
+      ],
+      "title": "GeneratorConfig",
+      "type": "object"
+    },
+    "ModbusBindingConfig": {
+      "additionalProperties": false,
+      "description": "Where and how the Modbus server serves one field. Every key is optional.",
+      "properties": {
+        "unit": {
+          "anyOf": [
+            {
+              "maximum": 247,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "enum": [
+                "input",
+                "holding",
+                "discrete",
+                "coil",
+                "input_register",
+                "holding_register",
+                "discrete_input"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Table"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "int16",
+                "uint16",
+                "int32",
+                "uint32",
+                "int64",
+                "uint64",
+                "float32",
+                "float64",
+                "string",
+                "bitfield"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "word_order": {
+          "default": "ABCD",
+          "enum": [
+            "ABCD",
+            "CDAB",
+            "BADC",
+            "DCBA"
+          ],
+          "title": "Word Order",
+          "type": "string"
+        },
+        "scale": {
+          "default": 1.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "offset": {
+          "default": 0.0,
+          "title": "Offset",
+          "type": "number"
+        },
+        "length": {
+          "anyOf": [
+            {
+              "maximum": 123,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Length"
+        },
+        "missing": {
+          "default": "zero",
+          "enum": [
+            "zero",
+            "hold",
+            "nan",
+            "sentinel"
+          ],
+          "title": "Missing",
+          "type": "string"
+        },
+        "sentinel": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sentinel"
+        },
+        "enum": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enum"
+        },
+        "overflow": {
+          "default": "clamp",
+          "enum": [
+            "clamp",
+            "wrap"
+          ],
+          "title": "Overflow",
+          "type": "string"
+        }
+      },
+      "title": "ModbusBindingConfig",
+      "type": "object"
+    },
+    "OpcUaBindingConfig": {
+      "additionalProperties": false,
+      "description": "The OPC UA type of a field's variable. Without it, the default data type mapping applies.",
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "AnalogItemType",
+                "TwoStateDiscreteType",
+                "MultiStateDiscreteType"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "data_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "Double",
+                "Float",
+                "Int16",
+                "Int32",
+                "Int64",
+                "UInt16",
+                "UInt32",
+                "UInt64",
+                "Boolean",
+                "String"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Type"
+        },
+        "eu_range": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eu Range"
+        },
+        "true_state": {
+          "default": "true",
+          "title": "True State",
+          "type": "string"
+        },
+        "false_state": {
+          "default": "false",
+          "title": "False State",
+          "type": "string"
+        },
+        "states": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "States"
+        }
+      },
+      "title": "OpcUaBindingConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "anyOf": [
+        {
+          "const": "dkoi.device/v1",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Schema"
+    },
+    "id": {
+      "default": "",
+      "title": "Id",
+      "type": "string"
+    },
+    "device": {
+      "default": "",
+      "title": "Device",
+      "type": "string"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kind"
+    },
+    "site": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Site"
+    },
+    "area": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Area"
+    },
+    "line": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Line"
+    },
+    "interval": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+          "type": "string"
+        }
+      ],
+      "title": "Interval"
+    },
+    "telemetry": {
+      "additionalProperties": {
+        "$ref": "#/$defs/GeneratorConfig"
+      },
+      "title": "Telemetry",
+      "type": "object"
+    },
+    "controls": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ControlConfig"
+      },
+      "title": "Controls",
+      "type": "object"
+    },
+    "alarms": {
+      "additionalProperties": {
+        "$ref": "#/$defs/AlarmConfig"
+      },
+      "title": "Alarms",
+      "type": "object"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "relationships": {
+      "additionalProperties": true,
+      "title": "Relationships",
+      "type": "object"
+    }
+  },
+  "required": [
+    "interval",
+    "telemetry"
+  ],
+  "title": "dkoi.device/v1",
+  "type": "object"
+}

@@ -1,0 +1,70 @@
+<svg viewBox="0 0 180 112" xmlns="http://www.w3.org/2000/svg">
+<text class="ttl" x="2" y="4">THE PARTS OF DKOI</text>
+<rect class="panel" x="40" y="8" width="86" height="46"/>
+<text class="lbl-s" x="42" y="12">DKOI SIMULATOR [SOFTWARE SYSTEM]</text>
+<path class="box" d="M2,14 L2,36 A14,2 0 0 0 30,36 L30,14"/>
+<ellipse class="box" cx="16" cy="14" rx="14" ry="2"/>
+<text class="lbl" x="16" y="20.2" text-anchor="middle">SCHEMAS</text>
+<text class="lbl-s" x="16" y="23.8" text-anchor="middle">[YAML FILES]</text>
+<text class="lbl-s" x="16" y="27.4" text-anchor="middle">DEVICES,</text>
+<text class="lbl-s" x="16" y="31" text-anchor="middle">PROJECT,</text>
+<text class="lbl-s" x="16" y="34.6" text-anchor="middle">SCENARIOS</text>
+<rect class="box" x="44" y="14" width="38" height="18.6"/>
+<text class="lbl" x="63" y="18.6" text-anchor="middle">COMMAND LINE</text>
+<text class="lbl-s" x="63" y="22.2" text-anchor="middle">[CONTAINER: TYPER]</text>
+<text class="lbl-s" x="63" y="25.8" text-anchor="middle">VALIDATE, STEP,</text>
+<text class="lbl-s" x="63" y="29.4" text-anchor="middle">EXPORT, SNAPSHOT</text>
+<rect class="box" x="86" y="14" width="38" height="18.6"/>
+<text class="lbl" x="105" y="18.6" text-anchor="middle">SERVER</text>
+<text class="lbl-s" x="105" y="22.2" text-anchor="middle">[CONTAINER: FASTAPI]</text>
+<text class="lbl-s" x="105" y="25.8" text-anchor="middle">TICK ENGINE, REST,</text>
+<text class="lbl-s" x="105" y="29.4" text-anchor="middle">WEBSOCKET, MQTT</text>
+<polyline class="w" points="16,38 16,46 105,46"/>
+<circle class="dot" cx="52" cy="46" r="0.6"/>
+<line class="wa" x1="52" y1="46" x2="52" y2="33"/>
+<line class="wa" x1="105" y1="46" x2="105" y2="33"/>
+<text class="lbl-s" x="18" y="44.7">LOADS [YAML]</text>
+<path class="box" d="M44,68 L44,79.2 A19,2 0 0 0 82,79.2 L82,68"/>
+<ellipse class="box" cx="63" cy="68" rx="19" ry="2"/>
+<text class="lbl" x="63" y="74.2" text-anchor="middle">CONTRACT FILES</text>
+<text class="lbl-s" x="63" y="77.8" text-anchor="middle">[JSON, CSV, TEXT]</text>
+<line class="wa" x1="63" y1="32.6" x2="63" y2="65.6"/>
+<text class="lbl-s" x="64.4" y="59.6">WRITES</text>
+<text class="lbl-s" x="64.4" y="63.2">[FILES]</text>
+<path class="box" d="M86,68 L86,79.2 A15,2 0 0 0 116,79.2 L116,68"/>
+<ellipse class="box" cx="101" cy="68" rx="15" ry="2"/>
+<text class="lbl" x="101" y="74.2" text-anchor="middle">TELEMETRY</text>
+<text class="lbl-s" x="101" y="77.8" text-anchor="middle">[JSONL FILE]</text>
+<line class="wa" x1="95" y1="32.6" x2="95" y2="65.6"/>
+<text class="lbl-s" x="96.4" y="59.6">APPENDS</text>
+<text class="lbl-s" x="96.4" y="63.2">[FILE]</text>
+<rect class="box" x="144" y="12" width="34" height="15"/>
+<text class="lbl" x="161" y="16.6" text-anchor="middle">WEB CONSOLE</text>
+<text class="lbl-s" x="161" y="20.2" text-anchor="middle">[CONTAINER: SVELTEKIT]</text>
+<text class="lbl-s" x="161" y="23.8" text-anchor="middle">SHOWS DEVICES</text>
+<line class="wa" x1="144" y1="19" x2="124.4" y2="19"/>
+<text class="lbl-s" x="134.2" y="17.7" text-anchor="middle">READS</text>
+<text class="lbl-s" x="134.2" y="22.3" text-anchor="middle">[REST, WS]</text>
+<rect class="box" x="144" y="36" width="34" height="11.4"/>
+<text class="lbl" x="161" y="40.6" text-anchor="middle">MQTT BROKER</text>
+<text class="lbl-s" x="161" y="44.2" text-anchor="middle">[SOFTWARE SYSTEM]</text>
+<polyline class="wa" points="124,29 129,29 129,41 143.6,41"/>
+<text class="lbl-s" x="136.3" y="39.7" text-anchor="middle">PUBLISHES</text>
+<text class="lbl-s" x="136.3" y="44.3" text-anchor="middle">[MQTT]</text>
+<rect class="box" x="144" y="62" width="34" height="11.4"/>
+<text class="lbl" x="161" y="66.6" text-anchor="middle">WEBHOOK RECEIVER</text>
+<text class="lbl-s" x="161" y="70.2" text-anchor="middle">[SOFTWARE SYSTEM]</text>
+<polyline class="wa" points="120,32.6 120,67.7 143.6,67.7"/>
+<text class="lbl-s" x="131.8" y="66.4" text-anchor="middle">POSTS</text>
+<text class="lbl-s" x="131.8" y="71" text-anchor="middle">[HTTP]</text>
+<text class="lbl-s" x="4" y="88">KEY</text>
+<rect class="box" x="4" y="90" width="8" height="4"/>
+<text class="lbl-s" x="14" y="93.2">CONTAINER OR SYSTEM</text>
+<path class="box" d="M4,96.4 L4,99.2 A4,0.8 0 0 0 12,99.2 L12,96.4"/>
+<ellipse class="box" cx="8" cy="96.4" rx="4" ry="0.8"/>
+<text class="lbl-s" x="14" y="98.8">DATA STORE</text>
+<rect class="panel" x="4" y="101.2" width="8" height="4"/>
+<text class="lbl-s" x="14" y="104.4">SYSTEM BOUNDARY</text>
+<line class="wa" x1="4" y1="108.8" x2="11.6" y2="108.8"/>
+<text class="lbl-s" x="14" y="110">RELATIONSHIP</text>
+</svg>

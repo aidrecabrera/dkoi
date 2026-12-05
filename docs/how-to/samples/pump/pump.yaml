@@ -1,0 +1,23 @@
+schema: dkoi.device/v1
+id: pump_01
+kind: pump
+interval: 1s
+
+telemetry:
+  flow_lpm:
+    type: float
+    generator: random_walk
+    min: 0.0
+    max: 120.0
+    step: 2.0
+    initial: 60.0
+    unit: L/min
+  running:
+    type: bool
+    generator: constant
+    value: true
+
+controls:
+  pump_enabled:
+    type: bool
+    targets: running

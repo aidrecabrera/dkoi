@@ -1,0 +1,56 @@
+schema: dkoi.device/v1
+id: compressor-01
+kind: screw-compressor
+interval: 1s
+
+telemetry:
+  pressure_bar:
+    type: float
+    generator: target_walk
+    min: 1.0
+    max: 15.0
+    speed: 0.5
+    initial: 8.5
+
+  motor_temp_c:
+    type: float
+    generator: random_walk
+    min: 20.0
+    max: 120.0
+    step: 0.3
+    initial: 65.0
+
+  vibration_rms:
+    type: float
+    generator: sine_wave
+    amplitude: 2.0
+    # one cycle per 20 s; a 1 s tick samples up to 0.5 Hz
+    frequency: 0.05
+    noise: 0.12
+    active_only: true
+
+  run_state:
+    type: enum
+    generator: state_machine
+    states: [RUNNING, IDLE]
+    transitions:
+      RUNNING: {IDLE: 0.05}
+      IDLE: {RUNNING: 0.3}
+    initial: RUNNING
+
+controls:
+  pressure_setpoint:
+    type: float
+    targets: pressure_bar.target
+    min: 1.0
+    max: 15.0
+
+  compressor_state:
+    type: enum
+    allowed: ["ON", "OFF"]
+    targets: vibration_rms.active
+
+alarms:
+  over_temp:
+    condition: motor_temp_c > 100
+    severity: critical

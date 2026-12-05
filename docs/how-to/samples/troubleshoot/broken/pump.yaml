@@ -1,0 +1,7 @@
+schema: dkoi.device/v1
+id: pump_01
+interval: 1s
+telemetry:
+  temp:
+    type: float
+    generator: my_gen

@@ -1,0 +1,7 @@
+# The project that console/scripts/scenario-runner.mjs drives: a manual clock, and a scenario whose
+# second assertion fails at 70 s.
+schema: dkoi.project/v1
+name: scenario_runner
+runtime: {tick: 1s, clock: manual}
+devices: {path: ./devices}
+scenarios: {path: ./scenarios}

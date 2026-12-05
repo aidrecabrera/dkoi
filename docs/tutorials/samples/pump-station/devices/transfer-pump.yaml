@@ -1,0 +1,37 @@
+schema: dkoi.device/v1
+id: transfer-pump-01
+kind: centrifugal-pump
+interval: 1s
+
+telemetry:
+  flow_rate_lpm:
+    type: float
+    generator: target_walk
+    min: 40.0
+    max: 160.0
+    speed: 2.5
+    initial: 102.0
+
+  motor_temp_c:
+    type: float
+    generator: target_walk
+    min: 10.0
+    max: 90.0
+    speed: 0.3
+    initial: 48.0
+
+controls:
+  flow_setpoint:
+    type: float
+    targets: flow_rate_lpm.target
+    min: 40
+    max: 160
+
+alarms:
+  over_temp:
+    condition: motor_temp_c > 80
+    severity: critical
+
+metadata:
+  manufacturer: Grundfos
+  model: CR 32-5

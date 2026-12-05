@@ -1,0 +1,7 @@
+schema: dkoi.scenario/v1
+name: near_noise
+assertions:
+  - at: 1s
+    expect: {tank.sensor: {lt: 100}}
+  - at: 2s
+    expect: {tank.sensor: {lt: 50.5}}

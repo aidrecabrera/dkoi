@@ -1,0 +1,17 @@
+schema: dkoi.scenario/v1
+name: surge
+timeline:
+  - at: 5s
+    name: surge
+    set:
+      pump_01.pressure.target: 11.5
+# docs:region assertions
+assertions:
+  - during: [25s, 39s]
+    expect:
+      pump_01.pressure: {between: [10.5, 12]}
+  - within: 20s
+    after: surge
+    expect:
+      pump_01.alarms.high_pressure.active: true
+# docs:end-region

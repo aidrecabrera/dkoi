@@ -1,0 +1,12 @@
+jobs:
+  dkoi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: aidrecabrera/dkoi@v1.6.0
+        with:
+          path: devices
+          base: origin/main
+          test: "true"

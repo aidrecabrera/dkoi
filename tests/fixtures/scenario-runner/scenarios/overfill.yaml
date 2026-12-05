@@ -1,0 +1,15 @@
+schema: dkoi.scenario/v1
+name: overfill
+observe:
+  alerts: {http: {}}
+timeline:
+  - at: 3s
+    name: heat
+    set: {tank.temp: 80}
+  - at: 30s
+    set: {tank.temp: 20}
+assertions:
+  - at: 2s
+    expect: {tank.level: 2}
+  - at: 70s
+    expect: {tank.level: {lt: 60}}

@@ -1,0 +1,35 @@
+schema: dkoi.device/v1
+id: env-monitor-01
+kind: environmental-sensor
+site: plant-west
+area: water-treatment
+line: transfer
+interval: 1s
+
+tags: [sensor, environment, monitoring]
+
+telemetry:
+  ambient_temp_c:
+    type: float
+    generator: random_walk
+    min: 15.0
+    max: 38.0
+    step: 0.5
+    initial: 24.0
+
+  humidity_pct:
+    type: float
+    generator: random_walk
+    min: 30.0
+    max: 85.0
+    step: 0.6
+    initial: 55.0
+
+alarms:
+  high_humidity:
+    condition: humidity_pct > 80
+    severity: warning
+
+metadata:
+  manufacturer: Sensirion
+  model: SHT-45

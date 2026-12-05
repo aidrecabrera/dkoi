@@ -1,0 +1,9 @@
+schema: dkoi.device/v1
+id: tank
+interval: 1s
+telemetry:
+  sensor:
+    type: float
+    generator: noise
+    mean: 50
+    stddev: 1

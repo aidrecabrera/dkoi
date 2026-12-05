@@ -1,0 +1,4 @@
+schema: dkoi.project/v1
+name: troubleshoot-mqtt
+devices:
+  path: ../devices

@@ -1,0 +1,29 @@
+schema: dkoi.device/v1
+id: pump_01
+kind: pump
+interval: 1s
+
+metadata:
+  serial: faker:ean13
+
+tags:
+  - pump
+
+telemetry:
+  pressure:
+    type: float
+    unit: bar
+    generator: target_walk
+    min: 0
+    max: 10
+    speed: 0.2
+
+controls:
+  set_pressure:
+    type: float
+    target: pressure.target
+
+alarms:
+  high_pressure:
+    condition: pressure > 9
+    severity: warning

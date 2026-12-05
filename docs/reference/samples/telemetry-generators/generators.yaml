@@ -1,0 +1,44 @@
+id: "generator_demo"
+interval: 1s
+
+telemetry:
+  # docs:omit room_temp is a walk, the rest follow
+  room_temp:
+    type: float
+    generator: random_walk
+    min: 18.0
+    max: 26.0
+    step: 0.5
+    unit: "C"
+
+  # docs:end-omit
+  fan_speed:
+    type: float
+    generator: sine_wave
+    amplitude: 300.0
+    frequency: 0.05
+    noise: 5.0
+    unit: "rpm"
+
+  fan_state:
+    type: enum
+    generator: state_machine
+    states: [RUN, STOP]
+    transitions:
+      RUN: {STOP: 0.02}
+      STOP: {RUN: 0.2}
+
+  room_plus_two:
+    type: float
+    generator: formula
+    expression: "room + 2"
+    inputs:
+      room: $.room_temp
+
+  door_open:
+    type: bool
+    generator: schedule
+    events:
+      - {at: 0s, value: false}
+      - {at: 30s, value: true}
+    loop: true

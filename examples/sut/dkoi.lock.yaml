@@ -1,0 +1,8 @@
+# Written by dkoi. Commit this file with the schemas: it keeps Modbus addresses from moving
+# when a field or a device is added. A removed field keeps its address; delete its line to free it.
+schema: dkoi.lock/v1
+modbus:
+  units: shared
+  points:
+    pump_01.controls.set_pressure: {unit: null, table: holding_register, address: 0, width: 2}
+    pump_01.pressure: {unit: null, table: input_register, address: 0, width: 2}

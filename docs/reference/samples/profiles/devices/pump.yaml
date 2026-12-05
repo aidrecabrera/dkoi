@@ -1,0 +1,16 @@
+id: pump_01
+interval: 1s
+
+telemetry:
+  pressure:
+    type: float
+    generator: target_walk
+    min: 0.0
+    max: 12.0
+    speed: 1.0
+    initial: 5.0
+
+  running:
+    type: bool
+    generator: constant
+    value: true

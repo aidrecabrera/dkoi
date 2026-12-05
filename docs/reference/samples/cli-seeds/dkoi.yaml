@@ -1,0 +1,6 @@
+schema: dkoi.project/v1
+name: plant
+devices:
+  path: ./devices
+scenarios:
+  path: ./scenarios

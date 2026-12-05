@@ -1,0 +1,61 @@
+<svg viewBox="0 0 180 104" xmlns="http://www.w3.org/2000/svg">
+<text class="ttl" x="2" y="4">DKOI AND THE SYSTEMS AROUND IT</text>
+<circle class="of" cx="19" cy="39" r="3"/>
+<rect class="box" x="2" y="42.4" width="34" height="18.6"/>
+<text class="lbl" x="19" y="47" text-anchor="middle">DEVELOPER</text>
+<text class="lbl-s" x="19" y="50.6" text-anchor="middle">[PERSON]</text>
+<text class="lbl-s" x="19" y="54.2" text-anchor="middle">WRITES SCHEMAS,</text>
+<text class="lbl-s" x="19" y="57.8" text-anchor="middle">RUNS DKOI</text>
+<rect class="box" x="64" y="40" width="48" height="18.6"/>
+<text class="lbl" x="88" y="44.6" text-anchor="middle">DKOI SIMULATOR</text>
+<text class="lbl-s" x="88" y="48.2" text-anchor="middle">[SOFTWARE SYSTEM]</text>
+<text class="lbl-s" x="88" y="51.8" text-anchor="middle">SIMULATES DEVICES</text>
+<text class="lbl-s" x="88" y="55.4" text-anchor="middle">FROM YAML SCHEMAS</text>
+<line class="wa" x1="36" y1="52" x2="63.6" y2="52"/>
+<text class="lbl-s" x="49.8" y="50.7" text-anchor="middle">RUNS</text>
+<text class="lbl-s" x="49.8" y="55.3" text-anchor="middle">[CLI]</text>
+<rect class="box" x="136" y="10" width="42" height="18.6"/>
+<text class="lbl" x="157" y="14.6" text-anchor="middle">CLIENT APPLICATION</text>
+<text class="lbl-s" x="157" y="18.2" text-anchor="middle">[SOFTWARE SYSTEM]</text>
+<text class="lbl-s" x="157" y="21.8" text-anchor="middle">READS TELEMETRY,</text>
+<text class="lbl-s" x="157" y="25.4" text-anchor="middle">SENDS CONTROLS</text>
+<rect class="box" x="136" y="34" width="42" height="18.6"/>
+<text class="lbl" x="157" y="38.6" text-anchor="middle">MQTT BROKER</text>
+<text class="lbl-s" x="157" y="42.2" text-anchor="middle">[SOFTWARE SYSTEM]</text>
+<text class="lbl-s" x="157" y="45.8" text-anchor="middle">ROUTES TELEMETRY</text>
+<text class="lbl-s" x="157" y="49.4" text-anchor="middle">AND CONTROLS</text>
+<rect class="box" x="136" y="58" width="42" height="18.6"/>
+<text class="lbl" x="157" y="62.6" text-anchor="middle">WEBHOOK RECEIVER</text>
+<text class="lbl-s" x="157" y="66.2" text-anchor="middle">[SOFTWARE SYSTEM]</text>
+<text class="lbl-s" x="157" y="69.8" text-anchor="middle">STORES POSTED</text>
+<text class="lbl-s" x="157" y="73.4" text-anchor="middle">TELEMETRY</text>
+<rect class="box" x="136" y="82" width="42" height="15"/>
+<text class="lbl" x="157" y="86.6" text-anchor="middle">PROMETHEUS</text>
+<text class="lbl-s" x="157" y="90.2" text-anchor="middle">[SOFTWARE SYSTEM]</text>
+<text class="lbl-s" x="157" y="93.8" text-anchor="middle">SCRAPES METRICS</text>
+<polyline class="wa" points="136,20 124,20 124,43 112.4,43"/>
+<text class="lbl-s" x="122.6" y="27.6" text-anchor="end">REQUESTS</text>
+<text class="lbl-s" x="122.6" y="31.2" text-anchor="end">[REST, WS]</text>
+<line class="wa" x1="112" y1="48" x2="135.6" y2="48"/>
+<text class="lbl-s" x="123.8" y="46.7" text-anchor="middle">PUBLISHES</text>
+<text class="lbl-s" x="123.8" y="51.3" text-anchor="middle">[MQTT]</text>
+<polyline class="wa" points="112,53 120,53 120,68 135.6,68"/>
+<text class="lbl-s" x="121.4" y="64.6">POSTS</text>
+<text class="lbl-s" x="121.4" y="72.4">[HTTP]</text>
+<polyline class="wa" points="136,92 108,92 108,59"/>
+<text class="lbl-s" x="109.4" y="74.7">SCRAPES</text>
+<text class="lbl-s" x="109.4" y="78.3">[HTTP]</text>
+<rect class="box" x="52" y="80" width="52" height="18.6"/>
+<text class="lbl" x="78" y="84.6" text-anchor="middle">CONTRACT CONSUMER</text>
+<text class="lbl-s" x="78" y="88.2" text-anchor="middle">[SOFTWARE SYSTEM]</text>
+<text class="lbl-s" x="78" y="91.8" text-anchor="middle">BUILDS AGAINST THE</text>
+<text class="lbl-s" x="78" y="95.4" text-anchor="middle">EXPORTED CONTRACTS</text>
+<line class="wa" x1="80" y1="58.6" x2="80" y2="79.6"/>
+<text class="lbl-s" x="81.4" y="67.4">EXPORTS</text>
+<text class="lbl-s" x="81.4" y="71">[FILES]</text>
+<text class="lbl-s" x="4" y="80">KEY</text>
+<rect class="box" x="4" y="82" width="8" height="4"/>
+<text class="lbl-s" x="14" y="85.2">SOFTWARE SYSTEM</text>
+<line class="wa" x1="4" y1="89.6" x2="11.6" y2="89.6"/>
+<text class="lbl-s" x="14" y="90.8">RELATIONSHIP</text>
+</svg>

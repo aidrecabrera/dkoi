@@ -1,0 +1,43 @@
+schema: dkoi.device/v1
+id: booster-pump-01
+kind: multistage-pump
+site: plant-west
+area: water-treatment
+line: booster
+interval: 1s
+
+tags: [pump, booster, cooling]
+
+telemetry:
+  discharge_pressure:
+    type: float
+    generator: target_walk
+    min: 1.0
+    max: 12.0
+    speed: 0.18
+    initial: 6.2
+
+  rpm:
+    type: float
+    generator: target_walk
+    min: 500.0
+    max: 3500.0
+    speed: 200.0
+    initial: 1750.0
+
+controls:
+  speed_setpoint:
+    type: float
+    targets: rpm.target
+    min: 500
+    max: 3500
+
+alarms:
+  low_pressure:
+    condition: discharge_pressure < 2.0
+    severity: warning
+
+metadata:
+  manufacturer: KSB
+  model: Movitec 45
+  serial_number: "faker:ean13"

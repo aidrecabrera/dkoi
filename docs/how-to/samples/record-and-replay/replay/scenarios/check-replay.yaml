@@ -1,0 +1,10 @@
+schema: dkoi.scenario/v1
+name: check-replay
+timeline: []
+assertions:
+  - at: 2s
+    expect:
+      pump_replay.pressure: 4.5055770719383155
+  - at: 4s
+    expect:
+      pump_replay.pressure: 4.515687182708194

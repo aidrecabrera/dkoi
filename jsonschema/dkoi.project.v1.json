@@ -1,0 +1,809 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aidrecabrera/dkoi/main/jsonschema/dkoi.project.v1.json",
+  "$defs": {
+    "DevicePathConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "default": "devices",
+          "format": "path",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "title": "DevicePathConfig",
+      "type": "object"
+    },
+    "DocsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "openapi": {
+          "default": true,
+          "title": "Openapi",
+          "type": "boolean"
+        },
+        "asyncapi": {
+          "default": false,
+          "title": "Asyncapi",
+          "type": "boolean"
+        }
+      },
+      "title": "DocsConfig",
+      "type": "object"
+    },
+    "FileTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "path": {
+          "default": "dkoi-telemetry.jsonl",
+          "format": "path",
+          "title": "Path",
+          "type": "string"
+        },
+        "format": {
+          "const": "jsonl",
+          "default": "jsonl",
+          "title": "Format",
+          "type": "string"
+        },
+        "include_metadata": {
+          "default": false,
+          "title": "Include Metadata",
+          "type": "boolean"
+        }
+      },
+      "title": "FileTransportConfig",
+      "type": "object"
+    },
+    "InfluxTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "measurement": {
+          "default": "dkoi_telemetry",
+          "title": "Measurement",
+          "type": "string"
+        }
+      },
+      "title": "InfluxTransportConfig",
+      "type": "object"
+    },
+    "KafkaTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "bootstrap": {
+          "default": "localhost:9092",
+          "title": "Bootstrap",
+          "type": "string"
+        },
+        "topic_prefix": {
+          "default": "dkoi",
+          "title": "Topic Prefix",
+          "type": "string"
+        },
+        "topic_strategy": {
+          "default": "per_device",
+          "enum": [
+            "per_device",
+            "shared"
+          ],
+          "since": "1.6",
+          "title": "Topic Strategy",
+          "type": "string"
+        },
+        "security_protocol": {
+          "default": "PLAINTEXT",
+          "enum": [
+            "PLAINTEXT",
+            "SSL",
+            "SASL_PLAINTEXT",
+            "SASL_SSL"
+          ],
+          "since": "1.6",
+          "title": "Security Protocol",
+          "type": "string"
+        },
+        "sasl_mechanism": {
+          "anyOf": [
+            {
+              "enum": [
+                "PLAIN",
+                "SCRAM-SHA-256",
+                "SCRAM-SHA-512"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.6",
+          "title": "Sasl Mechanism"
+        },
+        "username_env": {
+          "default": "DKOI_KAFKA_USERNAME",
+          "since": "1.6",
+          "title": "Username Env",
+          "type": "string"
+        },
+        "password_env": {
+          "default": "DKOI_KAFKA_PASSWORD",
+          "since": "1.6",
+          "title": "Password Env",
+          "type": "string"
+        },
+        "ca_file": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.6",
+          "title": "Ca File"
+        },
+        "format": {
+          "default": "json",
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "title": "KafkaTransportConfig",
+      "type": "object"
+    },
+    "ModbusTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "host": {
+          "default": "0.0.0.0",
+          "title": "Host",
+          "type": "string"
+        },
+        "port": {
+          "default": 5020,
+          "title": "Port",
+          "type": "integer"
+        },
+        "units": {
+          "default": "shared",
+          "enum": [
+            "shared",
+            "per_device"
+          ],
+          "since": "1.3",
+          "title": "Units",
+          "type": "string"
+        },
+        "partial_write": {
+          "default": "reject",
+          "enum": [
+            "reject",
+            "buffer"
+          ],
+          "since": "1.3",
+          "title": "Partial Write",
+          "type": "string"
+        },
+        "lock": {
+          "default": true,
+          "since": "1.3",
+          "title": "Lock",
+          "type": "boolean"
+        }
+      },
+      "title": "ModbusTransportConfig",
+      "type": "object"
+    },
+    "MqttTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "url": {
+          "default": "mqtt://localhost:1883",
+          "title": "Url",
+          "type": "string"
+        },
+        "topic_prefix": {
+          "default": "dkoi",
+          "title": "Topic Prefix",
+          "type": "string"
+        },
+        "telemetry_topic": {
+          "default": "{prefix}/{device}/telemetry",
+          "title": "Telemetry Topic",
+          "type": "string"
+        },
+        "qos": {
+          "default": 0,
+          "title": "Qos",
+          "type": "integer"
+        },
+        "retain": {
+          "default": false,
+          "title": "Retain",
+          "type": "boolean"
+        },
+        "format": {
+          "default": "json",
+          "title": "Format",
+          "type": "string"
+        },
+        "ca_file": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.1",
+          "title": "Ca File"
+        },
+        "cert_file": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.1",
+          "title": "Cert File"
+        },
+        "key_file": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.1",
+          "title": "Key File"
+        },
+        "control_topic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.5",
+          "title": "Control Topic"
+        },
+        "status": {
+          "default": false,
+          "since": "1.5",
+          "title": "Status",
+          "type": "boolean"
+        },
+        "keepalive": {
+          "default": 60,
+          "since": "1.5",
+          "title": "Keepalive",
+          "type": "integer"
+        },
+        "version": {
+          "default": "3.1.1",
+          "enum": [
+            "3.1.1",
+            "5"
+          ],
+          "since": "1.5",
+          "title": "Version",
+          "type": "string"
+        },
+        "report": {
+          "default": "interval",
+          "enum": [
+            "interval",
+            "exception"
+          ],
+          "since": "1.5",
+          "title": "Report",
+          "type": "string"
+        },
+        "deadband": {
+          "default": 0.0,
+          "since": "1.5",
+          "title": "Deadband",
+          "type": "number"
+        }
+      },
+      "title": "MqttTransportConfig",
+      "type": "object"
+    },
+    "ObservabilityConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "metrics": {
+          "default": false,
+          "title": "Metrics",
+          "type": "boolean"
+        },
+        "logs": {
+          "default": "text",
+          "enum": [
+            "text",
+            "pretty",
+            "json"
+          ],
+          "title": "Logs",
+          "type": "string"
+        },
+        "device_values": {
+          "default": true,
+          "since": "1.2",
+          "title": "Device Values",
+          "type": "boolean"
+        }
+      },
+      "title": "ObservabilityConfig",
+      "type": "object"
+    },
+    "OpcUaTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "endpoint": {
+          "default": "opc.tcp://0.0.0.0:4840",
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "namespace": {
+          "default": "urn:dkoi",
+          "title": "Namespace",
+          "type": "string"
+        },
+        "security": {
+          "default": [
+            "none"
+          ],
+          "items": {
+            "enum": [
+              "none",
+              "basic256sha256_sign",
+              "basic256sha256_sign_encrypt"
+            ],
+            "type": "string"
+          },
+          "since": "1.6",
+          "title": "Security",
+          "type": "array"
+        },
+        "users": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "since": "1.6",
+          "title": "Users",
+          "type": "object"
+        },
+        "anonymous": {
+          "default": true,
+          "since": "1.6",
+          "title": "Anonymous",
+          "type": "boolean"
+        },
+        "certificate_dir": {
+          "default": ".dkoi/opcua",
+          "format": "path",
+          "since": "1.6",
+          "title": "Certificate Dir",
+          "type": "string"
+        }
+      },
+      "title": "OpcUaTransportConfig",
+      "type": "object"
+    },
+    "ProfileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "default": "personal",
+          "title": "Active",
+          "type": "string"
+        }
+      },
+      "title": "ProfileConfig",
+      "type": "object"
+    },
+    "RestTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "host": {
+          "default": "0.0.0.0",
+          "title": "Host",
+          "type": "string"
+        },
+        "port": {
+          "default": 8000,
+          "title": "Port",
+          "type": "integer"
+        },
+        "cors_origins": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "since": "1.6",
+          "title": "Cors Origins",
+          "type": "array"
+        }
+      },
+      "title": "RestTransportConfig",
+      "type": "object"
+    },
+    "RuntimeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "clock": {
+          "default": "realtime",
+          "enum": [
+            "realtime",
+            "manual"
+          ],
+          "title": "Clock",
+          "type": "string"
+        },
+        "speed": {
+          "default": 1.0,
+          "since": "1.2",
+          "title": "Speed",
+          "type": "number"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "rng": {
+          "default": "streams",
+          "enum": [
+            "streams",
+            "legacy"
+          ],
+          "since": "1.2",
+          "title": "Rng",
+          "type": "string"
+        },
+        "epoch": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.2",
+          "title": "Epoch"
+        },
+        "publish": {
+          "default": "interval",
+          "enum": [
+            "interval",
+            "every_tick"
+          ],
+          "since": "1.2",
+          "title": "Publish",
+          "type": "string"
+        },
+        "fail_fast": {
+          "default": false,
+          "since": "1.2",
+          "title": "Fail Fast",
+          "type": "boolean"
+        },
+        "startup_timeout": {
+          "default": 10.0,
+          "since": "1.2",
+          "title": "Startup Timeout",
+          "type": "number"
+        },
+        "tick": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "default": 1.0,
+          "title": "Tick"
+        },
+        "scale": {
+          "default": 1,
+          "title": "Scale",
+          "type": "integer"
+        }
+      },
+      "title": "RuntimeConfig",
+      "type": "object"
+    },
+    "ScenarioPathConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "default": "scenarios",
+          "format": "path",
+          "title": "Path",
+          "type": "string"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        }
+      },
+      "title": "ScenarioPathConfig",
+      "type": "object"
+    },
+    "SparkplugTransportConfig": {
+      "additionalProperties": false,
+      "description": "A Sparkplug B 3.0 edge node whose devices are dkoi's devices.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "url": {
+          "default": "mqtt://localhost:1883",
+          "title": "Url",
+          "type": "string"
+        },
+        "group_id": {
+          "default": "dkoi",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "edge_node_id": {
+          "default": "dkoi",
+          "title": "Edge Node Id",
+          "type": "string"
+        },
+        "primary_host": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Primary Host"
+        }
+      },
+      "title": "SparkplugTransportConfig",
+      "type": "object"
+    },
+    "TransportsConfig": {
+      "additionalProperties": true,
+      "description": "The built-in transports, and one section per transport plugin, named as it registers.",
+      "properties": {
+        "rest": {
+          "$ref": "#/$defs/RestTransportConfig"
+        },
+        "websocket": {
+          "$ref": "#/$defs/WebSocketTransportConfig"
+        },
+        "mqtt": {
+          "$ref": "#/$defs/MqttTransportConfig"
+        },
+        "opcua": {
+          "$ref": "#/$defs/OpcUaTransportConfig"
+        },
+        "modbus": {
+          "$ref": "#/$defs/ModbusTransportConfig"
+        },
+        "kafka": {
+          "$ref": "#/$defs/KafkaTransportConfig"
+        },
+        "influx": {
+          "$ref": "#/$defs/InfluxTransportConfig"
+        },
+        "file": {
+          "$ref": "#/$defs/FileTransportConfig"
+        },
+        "webhook": {
+          "$ref": "#/$defs/WebhookTransportConfig"
+        },
+        "sparkplug": {
+          "$ref": "#/$defs/SparkplugTransportConfig",
+          "default": {
+            "enabled": false,
+            "url": "mqtt://localhost:1883",
+            "group_id": "dkoi",
+            "edge_node_id": "dkoi",
+            "primary_host": null
+          },
+          "since": "1.5"
+        }
+      },
+      "title": "TransportsConfig",
+      "type": "object"
+    },
+    "WebSocketTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "WebSocketTransportConfig",
+      "type": "object"
+    },
+    "WebhookTransportConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "timeout": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "default": 5.0,
+          "title": "Timeout"
+        },
+        "include_metadata": {
+          "default": false,
+          "title": "Include Metadata",
+          "type": "boolean"
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Headers",
+          "type": "object"
+        }
+      },
+      "title": "WebhookTransportConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "dkoi.project/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "runtime": {
+      "$ref": "#/$defs/RuntimeConfig"
+    },
+    "profiles": {
+      "$ref": "#/$defs/ProfileConfig"
+    },
+    "devices": {
+      "$ref": "#/$defs/DevicePathConfig"
+    },
+    "scenarios": {
+      "$ref": "#/$defs/ScenarioPathConfig"
+    },
+    "transports": {
+      "$ref": "#/$defs/TransportsConfig"
+    },
+    "docs": {
+      "$ref": "#/$defs/DocsConfig"
+    },
+    "observability": {
+      "$ref": "#/$defs/ObservabilityConfig"
+    },
+    "validation": {
+      "default": "standard",
+      "enum": [
+        "standard",
+        "strict"
+      ],
+      "since": "1.1",
+      "title": "Validation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "name"
+  ],
+  "title": "dkoi.project/v1",
+  "type": "object"
+}

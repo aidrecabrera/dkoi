@@ -1,0 +1,8 @@
+{
+	"name": "deepmerge",
+	"version": "4.3.1-dkoi.1",
+	"description": "deepmerge 4.3.1 with a fix for GHSA-gcqx-w48m-w2h4; see README.md",
+	"main": "index.js",
+	"types": "index.d.ts",
+	"license": "MIT"
+}

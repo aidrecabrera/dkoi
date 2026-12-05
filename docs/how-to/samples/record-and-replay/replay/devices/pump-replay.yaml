@@ -1,0 +1,12 @@
+schema: dkoi.device/v1
+id: pump_replay
+interval: 1s
+
+telemetry:
+  pressure:
+    type: float
+    unit: bar
+    generator: replay_jsonl
+    path: ../pump-recording.jsonl
+    field: pressure
+    loop: false

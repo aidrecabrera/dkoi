@@ -1,0 +1,27 @@
+schema: dkoi.device/v1
+id: pump_01
+interval: 1s
+
+telemetry:
+  flow_rate:
+    type: float
+    generator: target_walk
+    min: 0.0
+    max: 120.0
+    speed: 2.0
+    initial: 60.0
+
+  temperature:
+    type: float
+    generator: constant
+    value: 45.0
+
+  status:
+    type: enum
+    generator: state_machine
+    states: [RUNNING, IDLE, FAULT]
+    transitions:
+      RUNNING: {IDLE: 0.05}
+      IDLE: {RUNNING: 0.5}
+      FAULT: {}
+    initial: RUNNING

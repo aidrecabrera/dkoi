@@ -1,0 +1,1351 @@
+{
+  "asyncapi": "2.6.0",
+  "info": {
+    "title": "dkoi simulated device streams",
+    "version": "1.0.0",
+    "description": "Generated contract for dkoi MQTT and WebSocket telemetry/control surfaces."
+  },
+  "servers": {
+    "mqtt": {
+      "url": "mqtt://{host}:{port}",
+      "protocol": "mqtt",
+      "variables": {
+        "host": {
+          "default": "localhost"
+        },
+        "port": {
+          "default": "1883"
+        }
+      }
+    },
+    "websocket": {
+      "url": "ws://{host}:{port}",
+      "protocol": "ws",
+      "variables": {
+        "host": {
+          "default": "localhost"
+        },
+        "port": {
+          "default": "8000"
+        }
+      }
+    }
+  },
+  "channels": {
+    "dkoi/{deviceId}/telemetry": {
+      "description": "MQTT telemetry published by dkoi for each simulated device.",
+      "parameters": {
+        "deviceId": {
+          "description": "Simulated device id.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "fleet_vehicle_01",
+              "industrial_pump_01",
+              "manufacturing_line_01",
+              "rooftop_hvac_01",
+              "solar_inverter_01",
+              "warehouse_env_01"
+            ]
+          }
+        }
+      },
+      "subscribe": {
+        "operationId": "publishMqttTelemetry",
+        "summary": "Publish device telemetry over MQTT.",
+        "message": {
+          "oneOf": [
+            {
+              "$ref": "#/components/messages/FleetVehicle01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/IndustrialPump01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/ManufacturingLine01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/RooftopHvac01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/SolarInverter01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/WarehouseEnv01Telemetry"
+            }
+          ]
+        }
+      }
+    },
+    "dkoi/{deviceId}/controls/{controlName}/set": {
+      "description": "MQTT control commands consumed by dkoi.",
+      "parameters": {
+        "deviceId": {
+          "description": "Simulated device id.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "fleet_vehicle_01",
+              "industrial_pump_01",
+              "manufacturing_line_01",
+              "rooftop_hvac_01",
+              "solar_inverter_01",
+              "warehouse_env_01"
+            ]
+          }
+        },
+        "controlName": {
+          "description": "Control name.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "charge_target",
+              "curtailment_mode",
+              "fan_enable",
+              "flow_setpoint",
+              "ignition_mode",
+              "inverter_enable",
+              "line_speed_setpoint",
+              "machine_mode",
+              "mode_override",
+              "output_limit_kw",
+              "pressure_setpoint",
+              "spindle_enable",
+              "temperature_setpoint",
+              "ventilation_mode",
+              "zone_setpoint"
+            ]
+          }
+        }
+      },
+      "publish": {
+        "operationId": "receiveMqttControl",
+        "summary": "Receive a control command over MQTT.",
+        "message": {
+          "oneOf": [
+            {
+              "$ref": "#/components/messages/FleetVehicle01ChargeTargetControl"
+            },
+            {
+              "$ref": "#/components/messages/FleetVehicle01IgnitionModeControl"
+            },
+            {
+              "$ref": "#/components/messages/IndustrialPump01FlowSetpointControl"
+            },
+            {
+              "$ref": "#/components/messages/IndustrialPump01PressureSetpointControl"
+            },
+            {
+              "$ref": "#/components/messages/ManufacturingLine01LineSpeedSetpointControl"
+            },
+            {
+              "$ref": "#/components/messages/ManufacturingLine01MachineModeControl"
+            },
+            {
+              "$ref": "#/components/messages/ManufacturingLine01SpindleEnableControl"
+            },
+            {
+              "$ref": "#/components/messages/RooftopHvac01FanEnableControl"
+            },
+            {
+              "$ref": "#/components/messages/RooftopHvac01ModeOverrideControl"
+            },
+            {
+              "$ref": "#/components/messages/RooftopHvac01ZoneSetpointControl"
+            },
+            {
+              "$ref": "#/components/messages/SolarInverter01CurtailmentModeControl"
+            },
+            {
+              "$ref": "#/components/messages/SolarInverter01InverterEnableControl"
+            },
+            {
+              "$ref": "#/components/messages/SolarInverter01OutputLimitKwControl"
+            },
+            {
+              "$ref": "#/components/messages/WarehouseEnv01FanEnableControl"
+            },
+            {
+              "$ref": "#/components/messages/WarehouseEnv01TemperatureSetpointControl"
+            },
+            {
+              "$ref": "#/components/messages/WarehouseEnv01VentilationModeControl"
+            }
+          ]
+        }
+      }
+    },
+    "/events": {
+      "description": "Versioned backend events consumed by the dkoi console.",
+      "subscribe": {
+        "operationId": "streamDkoiEvents",
+        "summary": "Stream versioned backend events.",
+        "message": {
+          "$ref": "#/components/messages/DkoiEvent"
+        }
+      }
+    },
+    "/devices/{deviceId}/stream": {
+      "description": "WebSocket telemetry stream for one simulated device.",
+      "parameters": {
+        "deviceId": {
+          "description": "Simulated device id.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "fleet_vehicle_01",
+              "industrial_pump_01",
+              "manufacturing_line_01",
+              "rooftop_hvac_01",
+              "solar_inverter_01",
+              "warehouse_env_01"
+            ]
+          }
+        }
+      },
+      "subscribe": {
+        "operationId": "streamWebSocketTelemetry",
+        "summary": "Stream device telemetry over WebSocket.",
+        "message": {
+          "oneOf": [
+            {
+              "$ref": "#/components/messages/FleetVehicle01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/IndustrialPump01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/ManufacturingLine01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/RooftopHvac01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/SolarInverter01Telemetry"
+            },
+            {
+              "$ref": "#/components/messages/WarehouseEnv01Telemetry"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "FleetVehicle01Telemetry": {
+        "name": "FleetVehicle01Telemetry",
+        "title": "fleet_vehicle_01 telemetry",
+        "payload": {
+          "$ref": "#/components/schemas/FleetVehicle01TelemetryPayload"
+        }
+      },
+      "IndustrialPump01Telemetry": {
+        "name": "IndustrialPump01Telemetry",
+        "title": "industrial_pump_01 telemetry",
+        "payload": {
+          "$ref": "#/components/schemas/IndustrialPump01TelemetryPayload"
+        }
+      },
+      "ManufacturingLine01Telemetry": {
+        "name": "ManufacturingLine01Telemetry",
+        "title": "manufacturing_line_01 telemetry",
+        "payload": {
+          "$ref": "#/components/schemas/ManufacturingLine01TelemetryPayload"
+        }
+      },
+      "RooftopHvac01Telemetry": {
+        "name": "RooftopHvac01Telemetry",
+        "title": "rooftop_hvac_01 telemetry",
+        "payload": {
+          "$ref": "#/components/schemas/RooftopHvac01TelemetryPayload"
+        }
+      },
+      "SolarInverter01Telemetry": {
+        "name": "SolarInverter01Telemetry",
+        "title": "solar_inverter_01 telemetry",
+        "payload": {
+          "$ref": "#/components/schemas/SolarInverter01TelemetryPayload"
+        }
+      },
+      "WarehouseEnv01Telemetry": {
+        "name": "WarehouseEnv01Telemetry",
+        "title": "warehouse_env_01 telemetry",
+        "payload": {
+          "$ref": "#/components/schemas/WarehouseEnv01TelemetryPayload"
+        }
+      },
+      "FleetVehicle01ChargeTargetControl": {
+        "name": "FleetVehicle01ChargeTargetControl",
+        "title": "fleet_vehicle_01 charge_target",
+        "summary": "Topic dkoi/fleet_vehicle_01/controls/charge_target/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "FleetVehicle01IgnitionModeControl": {
+        "name": "FleetVehicle01IgnitionModeControl",
+        "title": "fleet_vehicle_01 ignition_mode",
+        "summary": "Topic dkoi/fleet_vehicle_01/controls/ignition_mode/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "PARKED",
+                "READY",
+                "DRIVING",
+                "CHARGING"
+              ]
+            }
+          }
+        }
+      },
+      "IndustrialPump01FlowSetpointControl": {
+        "name": "IndustrialPump01FlowSetpointControl",
+        "title": "industrial_pump_01 flow_setpoint",
+        "summary": "Topic dkoi/industrial_pump_01/controls/flow_setpoint/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 120.0
+            }
+          }
+        }
+      },
+      "IndustrialPump01PressureSetpointControl": {
+        "name": "IndustrialPump01PressureSetpointControl",
+        "title": "industrial_pump_01 pressure_setpoint",
+        "summary": "Topic dkoi/industrial_pump_01/controls/pressure_setpoint/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 16.0
+            }
+          }
+        }
+      },
+      "ManufacturingLine01LineSpeedSetpointControl": {
+        "name": "ManufacturingLine01LineSpeedSetpointControl",
+        "title": "manufacturing_line_01 line_speed_setpoint",
+        "summary": "Topic dkoi/manufacturing_line_01/controls/line_speed_setpoint/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "ManufacturingLine01MachineModeControl": {
+        "name": "ManufacturingLine01MachineModeControl",
+        "title": "manufacturing_line_01 machine_mode",
+        "summary": "Topic dkoi/manufacturing_line_01/controls/machine_mode/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "STOPPED",
+                "STARTING",
+                "RUNNING",
+                "PAUSED",
+                "FAULT"
+              ]
+            }
+          }
+        }
+      },
+      "ManufacturingLine01SpindleEnableControl": {
+        "name": "ManufacturingLine01SpindleEnableControl",
+        "title": "manufacturing_line_01 spindle_enable",
+        "summary": "Topic dkoi/manufacturing_line_01/controls/spindle_enable/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "ON",
+                "OFF"
+              ]
+            }
+          }
+        }
+      },
+      "RooftopHvac01FanEnableControl": {
+        "name": "RooftopHvac01FanEnableControl",
+        "title": "rooftop_hvac_01 fan_enable",
+        "summary": "Topic dkoi/rooftop_hvac_01/controls/fan_enable/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "ON",
+                "OFF"
+              ]
+            }
+          }
+        }
+      },
+      "RooftopHvac01ModeOverrideControl": {
+        "name": "RooftopHvac01ModeOverrideControl",
+        "title": "rooftop_hvac_01 mode_override",
+        "summary": "Topic dkoi/rooftop_hvac_01/controls/mode_override/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "OFF",
+                "AUTO",
+                "COOLING",
+                "HEATING"
+              ]
+            }
+          }
+        }
+      },
+      "RooftopHvac01ZoneSetpointControl": {
+        "name": "RooftopHvac01ZoneSetpointControl",
+        "title": "rooftop_hvac_01 zone_setpoint",
+        "summary": "Topic dkoi/rooftop_hvac_01/controls/zone_setpoint/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "SolarInverter01CurtailmentModeControl": {
+        "name": "SolarInverter01CurtailmentModeControl",
+        "title": "solar_inverter_01 curtailment_mode",
+        "summary": "Topic dkoi/solar_inverter_01/controls/curtailment_mode/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "EXPORTING",
+                "CURTAILED",
+                "OFF"
+              ]
+            }
+          }
+        }
+      },
+      "SolarInverter01InverterEnableControl": {
+        "name": "SolarInverter01InverterEnableControl",
+        "title": "solar_inverter_01 inverter_enable",
+        "summary": "Topic dkoi/solar_inverter_01/controls/inverter_enable/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "ON",
+                "OFF"
+              ]
+            }
+          }
+        }
+      },
+      "SolarInverter01OutputLimitKwControl": {
+        "name": "SolarInverter01OutputLimitKwControl",
+        "title": "solar_inverter_01 output_limit_kw",
+        "summary": "Topic dkoi/solar_inverter_01/controls/output_limit_kw/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "WarehouseEnv01FanEnableControl": {
+        "name": "WarehouseEnv01FanEnableControl",
+        "title": "warehouse_env_01 fan_enable",
+        "summary": "Topic dkoi/warehouse_env_01/controls/fan_enable/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "ON",
+                "OFF"
+              ]
+            }
+          }
+        }
+      },
+      "WarehouseEnv01TemperatureSetpointControl": {
+        "name": "WarehouseEnv01TemperatureSetpointControl",
+        "title": "warehouse_env_01 temperature_setpoint",
+        "summary": "Topic dkoi/warehouse_env_01/controls/temperature_setpoint/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "WarehouseEnv01VentilationModeControl": {
+        "name": "WarehouseEnv01VentilationModeControl",
+        "title": "warehouse_env_01 ventilation_mode",
+        "summary": "Topic dkoi/warehouse_env_01/controls/ventilation_mode/set. The payload is this object, or the value alone.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "OFF",
+                "VENTILATING",
+                "PURGE",
+                "FAULT"
+              ]
+            }
+          }
+        }
+      },
+      "ControlCommand": {
+        "name": "ControlCommand",
+        "title": "Control command",
+        "payload": {
+          "$ref": "#/components/schemas/ControlCommand"
+        }
+      },
+      "DkoiEvent": {
+        "name": "DkoiEvent",
+        "title": "dkoi event",
+        "payload": {
+          "$ref": "#/components/schemas/DkoiEvent"
+        }
+      }
+    },
+    "schemas": {
+      "FleetVehicle01TelemetryPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ts": {
+            "type": "number",
+            "format": "double",
+            "description": "Simulated time of the tick, as Unix seconds: runtime.epoch plus the tick number times the tick."
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of the tick, from 1. Every transport publishes the sample of one tick with the same seq."
+          },
+          "battery_soc": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "target_walk",
+            "minimum": 10.0,
+            "maximum": 100.0,
+            "default": 76.0
+          },
+          "tire_pressure_psi": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "random_walk",
+            "minimum": 30.0,
+            "maximum": 40.0,
+            "default": 35.0
+          },
+          "motor_temperature_c": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "random_walk",
+            "minimum": 40.0,
+            "maximum": 95.0,
+            "default": 63.0
+          },
+          "ignition_state": {
+            "type": "string",
+            "x-dkoi-generator": "state_machine",
+            "default": "PARKED"
+          },
+          "vehicle_class": {
+            "type": "string",
+            "x-dkoi-generator": "constant"
+          }
+        },
+        "required": [
+          "ts",
+          "seq",
+          "battery_soc",
+          "tire_pressure_psi",
+          "motor_temperature_c",
+          "ignition_state",
+          "vehicle_class"
+        ]
+      },
+      "IndustrialPump01TelemetryPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ts": {
+            "type": "number",
+            "format": "double",
+            "description": "Simulated time of the tick, as Unix seconds: runtime.epoch plus the tick number times the tick."
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of the tick, from 1. Every transport publishes the sample of one tick with the same seq."
+          },
+          "discharge_pressure": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "target_walk",
+            "x-unit": "bar",
+            "minimum": 0.0,
+            "maximum": 16.0,
+            "default": 6.0
+          },
+          "flow": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "target_walk",
+            "x-unit": "m3/h",
+            "minimum": 0.0,
+            "maximum": 120.0,
+            "default": 80.0
+          },
+          "motor_current": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "x-dkoi-generator": "formula",
+            "x-unit": "A"
+          },
+          "bearing_vibration_rms": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "noise",
+            "x-unit": "mm/s"
+          },
+          "status": {
+            "type": "string",
+            "x-dkoi-generator": "state_machine",
+            "default": "RUNNING"
+          }
+        },
+        "required": [
+          "ts",
+          "seq",
+          "discharge_pressure",
+          "flow",
+          "motor_current",
+          "bearing_vibration_rms",
+          "status"
+        ]
+      },
+      "ManufacturingLine01TelemetryPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ts": {
+            "type": "number",
+            "format": "double",
+            "description": "Simulated time of the tick, as Unix seconds: runtime.epoch plus the tick number times the tick."
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of the tick, from 1. Every transport publishes the sample of one tick with the same seq."
+          },
+          "line_speed_mpm": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "target_walk",
+            "minimum": 20.0,
+            "maximum": 120.0,
+            "default": 68.0
+          },
+          "spindle_vibration": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "sine_wave"
+          },
+          "coolant_temperature_c": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "random_walk",
+            "minimum": 18.0,
+            "maximum": 42.0,
+            "default": 26.0
+          },
+          "machine_state": {
+            "type": "string",
+            "x-dkoi-generator": "state_machine",
+            "default": "STOPPED"
+          },
+          "recipe_name": {
+            "type": "string",
+            "x-dkoi-generator": "constant"
+          }
+        },
+        "required": [
+          "ts",
+          "seq",
+          "line_speed_mpm",
+          "spindle_vibration",
+          "coolant_temperature_c",
+          "machine_state",
+          "recipe_name"
+        ]
+      },
+      "RooftopHvac01TelemetryPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ts": {
+            "type": "number",
+            "format": "double",
+            "description": "Simulated time of the tick, as Unix seconds: runtime.epoch plus the tick number times the tick."
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of the tick, from 1. Every transport publishes the sample of one tick with the same seq."
+          },
+          "zone_temperature": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "target_walk",
+            "minimum": 16.0,
+            "maximum": 30.0,
+            "default": 22.5
+          },
+          "supply_air_humidity": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "random_walk",
+            "minimum": 20.0,
+            "maximum": 70.0,
+            "default": 44.0
+          },
+          "supply_fan_vibration": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "sine_wave"
+          },
+          "operating_mode": {
+            "type": "string",
+            "x-dkoi-generator": "state_machine",
+            "default": "AUTO"
+          }
+        },
+        "required": [
+          "ts",
+          "seq",
+          "zone_temperature",
+          "supply_air_humidity",
+          "supply_fan_vibration",
+          "operating_mode"
+        ]
+      },
+      "SolarInverter01TelemetryPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ts": {
+            "type": "number",
+            "format": "double",
+            "description": "Simulated time of the tick, as Unix seconds: runtime.epoch plus the tick number times the tick."
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of the tick, from 1. Every transport publishes the sample of one tick with the same seq."
+          },
+          "dc_power_kw": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "target_walk",
+            "minimum": 0.0,
+            "maximum": 125.0,
+            "default": 64.0
+          },
+          "panel_temperature_c": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "sine_wave"
+          },
+          "grid_frequency_hz": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "constant"
+          },
+          "operating_state": {
+            "type": "string",
+            "x-dkoi-generator": "state_machine",
+            "default": "STARTING"
+          }
+        },
+        "required": [
+          "ts",
+          "seq",
+          "dc_power_kw",
+          "panel_temperature_c",
+          "grid_frequency_hz",
+          "operating_state"
+        ]
+      },
+      "WarehouseEnv01TelemetryPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ts": {
+            "type": "number",
+            "format": "double",
+            "description": "Simulated time of the tick, as Unix seconds: runtime.epoch plus the tick number times the tick."
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of the tick, from 1. Every transport publishes the sample of one tick with the same seq."
+          },
+          "aisle_temperature_c": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "target_walk",
+            "minimum": 10.0,
+            "maximum": 28.0,
+            "default": 18.5
+          },
+          "relative_humidity_pct": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "random_walk",
+            "minimum": 25.0,
+            "maximum": 85.0,
+            "default": 46.0
+          },
+          "pm25_ugm3": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "random_walk",
+            "minimum": 0.0,
+            "maximum": 75.0,
+            "default": 8.0
+          },
+          "ventilation_vibration": {
+            "type": "number",
+            "format": "double",
+            "x-dkoi-generator": "sine_wave"
+          },
+          "ventilation_state": {
+            "type": "string",
+            "x-dkoi-generator": "state_machine",
+            "default": "OFF"
+          }
+        },
+        "required": [
+          "ts",
+          "seq",
+          "aisle_temperature_c",
+          "relative_humidity_pct",
+          "pm25_ugm3",
+          "ventilation_vibration",
+          "ventilation_state"
+        ]
+      },
+      "ControlCommand": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "value": {}
+            }
+          }
+        ],
+        "x-dkoi-controls": {
+          "fleet_vehicle_01": {
+            "charge_target": {
+              "type": "float",
+              "target": "battery_soc.target",
+              "allowed": null,
+              "min": null,
+              "max": null
+            },
+            "ignition_mode": {
+              "type": "enum",
+              "target": "ignition_state.current",
+              "allowed": [
+                "PARKED",
+                "READY",
+                "DRIVING",
+                "CHARGING"
+              ],
+              "min": null,
+              "max": null
+            }
+          },
+          "industrial_pump_01": {
+            "flow_setpoint": {
+              "type": "float",
+              "target": "flow.target",
+              "allowed": null,
+              "min": 0.0,
+              "max": 120.0
+            },
+            "pressure_setpoint": {
+              "type": "float",
+              "target": "discharge_pressure.target",
+              "allowed": null,
+              "min": 0.0,
+              "max": 16.0
+            }
+          },
+          "manufacturing_line_01": {
+            "line_speed_setpoint": {
+              "type": "float",
+              "target": "line_speed_mpm.target",
+              "allowed": null,
+              "min": null,
+              "max": null
+            },
+            "machine_mode": {
+              "type": "enum",
+              "target": "machine_state.current",
+              "allowed": [
+                "STOPPED",
+                "STARTING",
+                "RUNNING",
+                "PAUSED",
+                "FAULT"
+              ],
+              "min": null,
+              "max": null
+            },
+            "spindle_enable": {
+              "type": "enum",
+              "target": "spindle_vibration.active",
+              "allowed": [
+                "ON",
+                "OFF"
+              ],
+              "min": null,
+              "max": null
+            }
+          },
+          "rooftop_hvac_01": {
+            "fan_enable": {
+              "type": "enum",
+              "target": "supply_fan_vibration.active",
+              "allowed": [
+                "ON",
+                "OFF"
+              ],
+              "min": null,
+              "max": null
+            },
+            "mode_override": {
+              "type": "enum",
+              "target": "operating_mode.current",
+              "allowed": [
+                "OFF",
+                "AUTO",
+                "COOLING",
+                "HEATING"
+              ],
+              "min": null,
+              "max": null
+            },
+            "zone_setpoint": {
+              "type": "float",
+              "target": "zone_temperature.target",
+              "allowed": null,
+              "min": null,
+              "max": null
+            }
+          },
+          "solar_inverter_01": {
+            "curtailment_mode": {
+              "type": "enum",
+              "target": "operating_state.current",
+              "allowed": [
+                "EXPORTING",
+                "CURTAILED",
+                "OFF"
+              ],
+              "min": null,
+              "max": null
+            },
+            "inverter_enable": {
+              "type": "enum",
+              "target": "operating_state.current",
+              "allowed": [
+                "ON",
+                "OFF"
+              ],
+              "min": null,
+              "max": null
+            },
+            "output_limit_kw": {
+              "type": "float",
+              "target": "dc_power_kw.target",
+              "allowed": null,
+              "min": null,
+              "max": null
+            }
+          },
+          "warehouse_env_01": {
+            "fan_enable": {
+              "type": "enum",
+              "target": "ventilation_vibration.active",
+              "allowed": [
+                "ON",
+                "OFF"
+              ],
+              "min": null,
+              "max": null
+            },
+            "temperature_setpoint": {
+              "type": "float",
+              "target": "aisle_temperature_c.target",
+              "allowed": null,
+              "min": null,
+              "max": null
+            },
+            "ventilation_mode": {
+              "type": "enum",
+              "target": "ventilation_state.current",
+              "allowed": [
+                "OFF",
+                "VENTILATING",
+                "PURGE",
+                "FAULT"
+              ],
+              "min": null,
+              "max": null
+            }
+          }
+        }
+      },
+      "DkoiEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "version",
+          "ts",
+          "payload"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "device.telemetry.updated",
+              "scenario.status",
+              "connection.pong",
+              "alarm.raised",
+              "alarm.cleared",
+              "alarm.acked"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "telemetry"
+                ],
+                "properties": {
+                  "telemetry": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "alarm",
+                  "severity"
+                ],
+                "properties": {
+                  "alarm": {
+                    "type": "string"
+                  },
+                  "severity": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "active"
+                ],
+                "properties": {
+                  "active": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "x-dkoi": {
+    "deviceCount": 6,
+    "devices": [
+      {
+        "id": "fleet_vehicle_01",
+        "kind": null,
+        "site": null,
+        "area": null,
+        "line": null,
+        "tags": [],
+        "telemetry": [
+          "battery_soc",
+          "ignition_state",
+          "motor_temperature_c",
+          "tire_pressure_psi",
+          "vehicle_class"
+        ],
+        "controls": [
+          "charge_target",
+          "ignition_mode"
+        ],
+        "alarms": []
+      },
+      {
+        "id": "industrial_pump_01",
+        "kind": "centrifugal_pump",
+        "site": null,
+        "area": null,
+        "line": null,
+        "tags": [],
+        "telemetry": [
+          "bearing_vibration_rms",
+          "discharge_pressure",
+          "flow",
+          "motor_current",
+          "status"
+        ],
+        "controls": [
+          "flow_setpoint",
+          "pressure_setpoint"
+        ],
+        "alarms": []
+      },
+      {
+        "id": "manufacturing_line_01",
+        "kind": null,
+        "site": null,
+        "area": null,
+        "line": null,
+        "tags": [],
+        "telemetry": [
+          "coolant_temperature_c",
+          "line_speed_mpm",
+          "machine_state",
+          "recipe_name",
+          "spindle_vibration"
+        ],
+        "controls": [
+          "line_speed_setpoint",
+          "machine_mode",
+          "spindle_enable"
+        ],
+        "alarms": []
+      },
+      {
+        "id": "rooftop_hvac_01",
+        "kind": null,
+        "site": null,
+        "area": null,
+        "line": null,
+        "tags": [],
+        "telemetry": [
+          "operating_mode",
+          "supply_air_humidity",
+          "supply_fan_vibration",
+          "zone_temperature"
+        ],
+        "controls": [
+          "fan_enable",
+          "mode_override",
+          "zone_setpoint"
+        ],
+        "alarms": []
+      },
+      {
+        "id": "solar_inverter_01",
+        "kind": null,
+        "site": null,
+        "area": null,
+        "line": null,
+        "tags": [],
+        "telemetry": [
+          "dc_power_kw",
+          "grid_frequency_hz",
+          "operating_state",
+          "panel_temperature_c"
+        ],
+        "controls": [
+          "curtailment_mode",
+          "inverter_enable",
+          "output_limit_kw"
+        ],
+        "alarms": []
+      },
+      {
+        "id": "warehouse_env_01",
+        "kind": null,
+        "site": null,
+        "area": null,
+        "line": null,
+        "tags": [],
+        "telemetry": [
+          "aisle_temperature_c",
+          "pm25_ugm3",
+          "relative_humidity_pct",
+          "ventilation_state",
+          "ventilation_vibration"
+        ],
+        "controls": [
+          "fan_enable",
+          "temperature_setpoint",
+          "ventilation_mode"
+        ],
+        "alarms": []
+      }
+    ]
+  }
+}

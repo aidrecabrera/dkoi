@@ -1,0 +1,60 @@
+schema: dkoi.device/v1
+id: rooftop_hvac_01
+interval: 1.0
+
+telemetry:
+  zone_temperature:
+    type: float
+    generator: target_walk
+    min: 16.0
+    max: 30.0
+    speed: 0.35
+    initial: 22.5
+
+  supply_air_humidity:
+    type: float
+    generator: random_walk
+    min: 20.0
+    max: 70.0
+    step: 0.8
+    initial: 44.0
+
+  supply_fan_vibration:
+    type: float
+    generator: sine_wave
+    amplitude: 0.8
+    frequency: 0.05  # one cycle per 20 s; a 1 s tick cannot sample above 0.5 Hz
+    noise: 0.03
+    active_only: true
+
+  operating_mode:
+    type: enum
+    generator: state_machine
+    states: ["OFF", AUTO, COOLING, HEATING]
+    transitions:
+      "OFF": {AUTO: 0.1}
+      AUTO: {COOLING: 0.45, HEATING: 0.25, "OFF": 0.05}
+      COOLING: {AUTO: 0.2, "OFF": 0.03}
+      HEATING: {AUTO: 0.2, "OFF": 0.03}
+    initial: AUTO
+
+controls:
+  zone_setpoint:
+    type: float
+    targets: zone_temperature.target
+
+  fan_enable:
+    type: enum
+    allowed: ["ON", "OFF"]
+    targets: supply_fan_vibration.active
+
+  mode_override:
+    type: enum
+    allowed: ["OFF", AUTO, COOLING, HEATING]
+    targets: operating_mode.current
+
+metadata:
+  site_name: North Campus HQ
+  building: B-12
+  firmware_version: "3.7.4"
+  serial_number: "faker:ean13"

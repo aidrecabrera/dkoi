@@ -1,0 +1,61 @@
+schema: dkoi.device/v1
+id: pump_01
+kind: pump
+site: plant_a
+area: utilities
+line: water_loop
+interval: 1s
+
+metadata:
+  manufacturer: faker:company
+  serial: faker:ean13
+  criticality: high
+
+tags:
+  - pump
+  - rotating-equipment
+
+telemetry:
+  pressure:
+    type: float
+    unit: bar
+    generator: target_walk
+    min: 0
+    max: 10
+    speed: 0.2
+    initial: 4.5
+
+  vibration:
+    type: float
+    unit: mm_s
+    generator: sine_wave
+    amplitude: 0.8
+    frequency: 0.2
+    noise: 0.05
+
+  running:
+    type: bool
+    generator: boolean_flap
+    initial: true
+
+  motor_load:
+    type: float
+    unit: percent
+    generator: formula
+    expression: base_load + vibration * 2 + running_bonus
+    inputs:
+      base_load: 40
+      vibration: $.vibration
+      running_bonus: 20 if $.running else 0
+
+controls:
+  set_pressure:
+    type: float
+    target: pressure.target
+    min: 0
+    max: 10
+
+alarms:
+  high_pressure:
+    condition: pressure > 9
+    severity: warning

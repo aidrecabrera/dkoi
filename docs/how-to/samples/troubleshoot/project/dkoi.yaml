@@ -1,0 +1,15 @@
+schema: dkoi.project/v1
+name: troubleshoot
+
+devices:
+  path: ../devices
+
+scenarios:
+  path: ./scenarios
+
+transports:
+  mqtt:
+    enabled: true
+    url: mqtt://localhost:1883
+    topic_prefix: factory1
+    telemetry_topic: "{prefix}/{device}/telemetry"

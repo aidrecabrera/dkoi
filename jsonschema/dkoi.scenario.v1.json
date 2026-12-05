@@ -1,0 +1,678 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aidrecabrera/dkoi/main/jsonschema/dkoi.scenario.v1.json",
+  "$defs": {
+    "ObserveChannelConfig": {
+      "additionalProperties": false,
+      "description": "One source of what the system under test does. Set exactly one key.",
+      "properties": {
+        "mqtt": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "const": "subscribe"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mqtt"
+        },
+        "http": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Http"
+        },
+        "modbus_writes": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "const": "device"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modbus Writes"
+        },
+        "opcua_writes": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "const": "device"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opcua Writes"
+        }
+      },
+      "title": "ObserveChannelConfig",
+      "type": "object"
+    },
+    "ObservedRegisterConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "table": {
+          "default": "holding",
+          "enum": [
+            "holding",
+            "coil",
+            "holding_register"
+          ],
+          "title": "Table",
+          "type": "string"
+        },
+        "address": {
+          "maximum": 65535,
+          "minimum": 0,
+          "title": "Address",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "title": "ObservedRegisterConfig",
+      "type": "object"
+    },
+    "ScenarioAssertionConfig": {
+      "additionalProperties": false,
+      "description": "One check of the device state. at checks one tick; during checks every tick of a window and fails\nat the first tick that does not hold; within passes at the first tick that holds, counted from the\nstep that after names. An expect value is a value to equal, or a map of operators.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "during": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.4",
+          "title": "During"
+        },
+        "within": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.4",
+          "title": "Within"
+        },
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.4",
+          "title": "After"
+        },
+        "expect": {
+          "additionalProperties": true,
+          "title": "Expect",
+          "type": "object"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.4",
+          "title": "Message"
+        },
+        "match": {
+          "additionalProperties": true,
+          "default": {},
+          "since": "1.4",
+          "title": "Match",
+          "type": "object"
+        },
+        "write": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.4",
+          "title": "Write"
+        },
+        "register": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObservedRegisterConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.4"
+        },
+        "node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.4",
+          "title": "Node"
+        },
+        "value": {
+          "default": null,
+          "since": "1.4",
+          "title": "Value"
+        },
+        "count": {
+          "default": 1,
+          "since": "1.4",
+          "title": "Count",
+          "type": "integer"
+        },
+        "never": {
+          "default": false,
+          "since": "1.4",
+          "title": "Never",
+          "type": "boolean"
+        }
+      },
+      "title": "ScenarioAssertionConfig",
+      "type": "object"
+    },
+    "ScenarioDropoutConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "title": "Device",
+          "type": "string"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "title": "Duration"
+        },
+        "modbus": {
+          "default": "silent",
+          "enum": [
+            "silent",
+            "gateway_target_failed"
+          ],
+          "since": "1.2",
+          "title": "Modbus",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device",
+        "duration"
+      ],
+      "title": "ScenarioDropoutConfig",
+      "type": "object"
+    },
+    "ScenarioFaultConfig": {
+      "additionalProperties": false,
+      "description": "A fault on one device for a duration, from the tick after its step.",
+      "properties": {
+        "device": {
+          "title": "Device",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "stuck",
+            "drift",
+            "noise_burst",
+            "quantize",
+            "modbus_exception",
+            "modbus_delay",
+            "modbus_no_response",
+            "opcua_status",
+            "mqtt_disconnect",
+            "duplicate",
+            "out_of_order",
+            "timestamp_skew"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "title": "Duration"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "rate": {
+          "default": 0.0,
+          "title": "Rate",
+          "type": "number"
+        },
+        "sigma": {
+          "default": 1.0,
+          "title": "Sigma",
+          "type": "number"
+        },
+        "step": {
+          "default": 1.0,
+          "title": "Step",
+          "type": "number"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "delay": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "default": 0.0,
+          "title": "Delay"
+        },
+        "skew": {
+          "default": 0.0,
+          "title": "Skew",
+          "type": "number"
+        },
+        "probability": {
+          "default": 1.0,
+          "title": "Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "device",
+        "kind",
+        "duration"
+      ],
+      "title": "ScenarioFaultConfig",
+      "type": "object"
+    },
+    "ScenarioIncludeConfig": {
+      "additionalProperties": false,
+      "description": "Another scenario of the folder, copied in at an offset with its parameters set.",
+      "properties": {
+        "scenario": {
+          "title": "Scenario",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "default": 0.0,
+          "title": "At"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "as": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As"
+        }
+      },
+      "required": [
+        "scenario"
+      ],
+      "title": "ScenarioIncludeConfig",
+      "type": "object"
+    },
+    "ScenarioRampConfig": {
+      "additionalProperties": true,
+      "properties": {
+        "over": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "title": "Over"
+        }
+      },
+      "required": [
+        "over"
+      ],
+      "title": "ScenarioRampConfig",
+      "type": "object"
+    },
+    "ScenarioSpikeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "title": "Duration"
+        }
+      },
+      "required": [
+        "value",
+        "duration"
+      ],
+      "title": "ScenarioSpikeConfig",
+      "type": "object"
+    },
+    "ScenarioStepConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*[0-9]*\\.?[0-9]+\\s*(ms|s|m|h)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "title": "At"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.4",
+          "title": "Name"
+        },
+        "set": {
+          "additionalProperties": true,
+          "title": "Set",
+          "type": "object"
+        },
+        "ramp": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScenarioRampConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "spike": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ScenarioSpikeConfig"
+          },
+          "title": "Spike",
+          "type": "object"
+        },
+        "dropout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScenarioDropoutConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "action": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.5",
+          "title": "Action"
+        },
+        "fault": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScenarioFaultConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "since": "1.5"
+        }
+      },
+      "required": [
+        "at"
+      ],
+      "title": "ScenarioStepConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "dkoi.scenario/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seed"
+    },
+    "params": {
+      "additionalProperties": true,
+      "default": {},
+      "since": "1.6",
+      "title": "Params",
+      "type": "object"
+    },
+    "include": {
+      "default": [],
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/$defs/ScenarioIncludeConfig"
+          }
+        ]
+      },
+      "since": "1.6",
+      "title": "Include",
+      "type": "array"
+    },
+    "observe": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ObserveChannelConfig"
+      },
+      "default": {},
+      "since": "1.4",
+      "title": "Observe",
+      "type": "object"
+    },
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/ScenarioStepConfig"
+      },
+      "title": "Timeline",
+      "type": "array"
+    },
+    "assertions": {
+      "items": {
+        "$ref": "#/$defs/ScenarioAssertionConfig"
+      },
+      "title": "Assertions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "name"
+  ],
+  "title": "dkoi.scenario/v1",
+  "type": "object"
+}

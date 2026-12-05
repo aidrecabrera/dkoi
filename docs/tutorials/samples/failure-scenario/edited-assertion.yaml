@@ -1,0 +1,3 @@
+  - at: 1s
+    expect:
+      pump_01.status: IDLE

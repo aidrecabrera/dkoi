@@ -1,0 +1,40 @@
+schema: dkoi.device/v1
+id: pump_01
+interval: 1s
+
+telemetry:
+  flow_rate:
+    type: float
+    generator: target_walk
+    min: 0.0
+    max: 100.0
+    speed: 2.0
+    initial: 60.0
+
+  # docs:region added
+  vibration:
+    type: float
+    generator: sine_wave
+    amplitude: 2.5
+    frequency: 0.5
+    noise: 0.1
+
+  run_hours:
+    type: int
+    generator: counter
+    start: 0
+    step: 1
+
+  efficiency:
+    type: float
+    generator: formula
+    expression: flow / 100.0
+    inputs:
+      flow: $.flow_rate
+
+  pump_mode:
+    type: enum
+    generator: schedule
+    events: [{at: 0s, value: RUN}, {at: 30s, value: IDLE}]
+    loop: true
+  # docs:end-region

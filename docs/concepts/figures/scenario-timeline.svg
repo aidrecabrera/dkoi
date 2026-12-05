@@ -1,0 +1,37 @@
+<svg viewBox="0 0 180 66" xmlns="http://www.w3.org/2000/svg">
+<text class="ttl" x="2" y="4">AN EXAMPLE SCENARIO</text>
+<text class="lbl-s" x="2" y="13">SCENARIO CLOCK, S</text>
+<line class="w" x1="40" y1="15" x2="172" y2="15"/>
+<line class="t" x1="40" y1="15" x2="40" y2="13.4"/>
+<text class="lbl-s" x="40" y="12" text-anchor="middle">0</text>
+<line class="t" x1="62" y1="15" x2="62" y2="13.4"/>
+<text class="lbl-s" x="62" y="12" text-anchor="middle">5</text>
+<line class="t" x1="84" y1="15" x2="84" y2="13.4"/>
+<text class="lbl-s" x="84" y="12" text-anchor="middle">10</text>
+<line class="t" x1="106" y1="15" x2="106" y2="13.4"/>
+<text class="lbl-s" x="106" y="12" text-anchor="middle">15</text>
+<line class="t" x1="128" y1="15" x2="128" y2="13.4"/>
+<text class="lbl-s" x="128" y="12" text-anchor="middle">20</text>
+<line class="t" x1="150" y1="15" x2="150" y2="13.4"/>
+<text class="lbl-s" x="150" y="12" text-anchor="middle">25</text>
+<line class="t" x1="172" y1="15" x2="172" y2="13.4"/>
+<text class="lbl-s" x="172" y="12" text-anchor="middle">30</text>
+<text class="lbl-s" x="2" y="24.4">SET</text>
+<text class="lbl-s" x="2" y="32.4">RAMP</text>
+<text class="lbl-s" x="2" y="40.4">SPIKE</text>
+<text class="lbl-s" x="2" y="48.4">DROPOUT</text>
+<text class="lbl-s" x="2" y="56.4">ASSERT</text>
+<circle class="dot" cx="40" cy="23.5" r="1"/>
+<text class="lbl-s" x="42" y="24.5">RUNNING = TRUE</text>
+<rect class="of" x="62" y="29" width="88" height="3"/>
+<line class="t" x1="62" y1="32" x2="150" y2="29"/>
+<text class="lbl-s" x="151.4" y="32">TARGET TO 9.5</text>
+<rect class="solid" x="92.8" y="37" width="13.2" height="3"/>
+<text class="lbl-s" x="107.4" y="40">RUNNING = FALSE FOR 3 S</text>
+<rect class="hatch" x="119.2" y="45" width="17.6" height="3"/>
+<text class="lbl-s" x="117.8" y="48" text-anchor="end">DEVICE SKIPS TICKS</text>
+<line class="ev" x1="150" y1="17" x2="150" y2="52"/>
+<path class="solid" d="M150,53 L151.2,55.4 L150,57.8 L148.8,55.4 Z"/>
+<text class="lbl-s" x="152" y="56.4">CHECK TARGET = 9.5</text>
+<text class="lbl-s" x="2" y="64">BAR: EFFECT ACTIVE. HATCH: DEVICE PAUSED. DOT, DIAMOND: ONE INSTANT</text>
+</svg>

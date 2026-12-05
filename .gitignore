@@ -1,0 +1,22 @@
+__pycache__/
+*.py[oc]
+.idea/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+wheels/
+*.egg-info
+
+.venv
+
+# tech-docs build output (make docs)
+docs/**/out/
+docs/out/
+
+# snapshot output left by doc sample runs
+docs/**/.dkoi/
+.dkoi/failures/
+src/dkoi/ui/
+.dkoi/opcua/

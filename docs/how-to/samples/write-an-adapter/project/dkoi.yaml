@@ -1,0 +1,14 @@
+schema: dkoi.project/v1
+name: csv_demo
+devices:
+  path: ../devices
+runtime:
+  seed: 42
+transports:
+  rest:
+    enabled: false
+  websocket:
+    enabled: false
+  # the section of the csv transport plugin; its keys go to CsvAdapter
+  csv:
+    path: telemetry.csv

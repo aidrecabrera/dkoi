@@ -1,0 +1,74 @@
+services:
+  dkoi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: "3.14"
+    init: true
+    ports:
+      - "8000:8000"
+      - "5020:5020"
+      - "4840:4840"
+    volumes:
+      - ./schemas:/app/schemas:ro
+    command:
+      - "--port"
+      - "8000"
+      - "--mqtt-host"
+      - "mosquitto"
+      - "--mqtt-port"
+      - "1883"
+      - "--scale"
+      - "5"
+      - "--fmt"
+      - "json"
+      - "--modbus-port"
+      - "5020"
+      - "--opcua-endpoint"
+      - "opc.tcp://0.0.0.0:4840"
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 15s
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=5).read()",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  mosquitto:
+    image: docker.io/eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mosquitto_sub",
+          "-h",
+          "localhost",
+          "-p",
+          "1883",
+          "-t",
+          "$$SYS/#",
+          "-C",
+          "1",
+          "-W",
+          "3",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

@@ -1,0 +1,23 @@
+schema: dkoi.device/v1
+id: pump_01
+interval: 0.1s
+telemetry:
+  pressure:
+    type: float
+    unit: bar
+    generator: target_walk
+    min: 0
+    max: 12
+    speed: 2          # bar per second toward the target
+    jitter: 0
+    target: 6
+controls:
+  set_pressure:
+    type: float
+    min: 0
+    max: 12
+    target: pressure.target
+alarms:
+  high_pressure:
+    condition: pressure > 8
+    severity: high

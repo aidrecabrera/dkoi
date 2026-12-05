@@ -1,0 +1,10 @@
+schema: dkoi.scenario/v1
+name: pump_fault
+timeline:
+  - at: 0s
+    set:
+      pump_01.status.current: IDLE
+assertions:
+  - at: 0s
+    expect:
+      pump_01.status.current: IDLE

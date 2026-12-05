@@ -1,0 +1,78 @@
+{
+  "version": "1.6.0",
+  "consoleApiVersion": "1.0.0",
+  "schemaVersion": "dkoi.project/v1",
+  "features": {
+    "devices": true,
+    "telemetry": true,
+    "controls": true,
+    "alarms": false,
+    "scenarios": false,
+    "schemas": true,
+    "contracts": true,
+    "metrics": false,
+    "fileOutput": false,
+    "webhooks": false,
+    "protocolInspector": true
+  },
+  "runtime": {
+    "clock": "realtime",
+    "tick": null,
+    "scale": 1,
+    "seed": null,
+    "speed": 1.0
+  },
+  "transports": {
+    "rest": {
+      "enabled": true,
+      "baseUrl": "/",
+      "host": "0.0.0.0",
+      "port": 8000
+    },
+    "websocket": {
+      "enabled": true,
+      "events": "/events",
+      "deviceStream": "/devices/{id}/stream"
+    },
+    "mqtt": {
+      "enabled": false,
+      "topicPrefix": "dkoi",
+      "supportsControlTopics": true
+    },
+    "opcua": {
+      "enabled": false
+    },
+    "modbus": {
+      "enabled": false
+    },
+    "kafka": {
+      "enabled": false,
+      "topicPrefix": "dkoi",
+      "format": "json"
+    },
+    "file": {
+      "enabled": false
+    },
+    "webhook": {
+      "enabled": false
+    }
+  },
+  "docs": {
+    "openapi": true,
+    "asyncapi": false
+  },
+  "observability": {
+    "metrics": false,
+    "logs": "text"
+  },
+  "payloadFormats": [
+    "json",
+    "cbor",
+    "msgpack",
+    "protobuf"
+  ],
+  "clockModes": [
+    "realtime",
+    "manual"
+  ]
+}

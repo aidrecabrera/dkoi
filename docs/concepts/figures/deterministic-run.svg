@@ -1,0 +1,24 @@
+<svg viewBox="0 0 180 74" xmlns="http://www.w3.org/2000/svg">
+<text class="ttl" x="2" y="4">A SEEDED TICK</text>
+<text class="lbl" x="22" y="12" text-anchor="middle">OTHER CODE</text>
+<line class="hid" x1="22" y1="14" x2="22" y2="72"/>
+<text class="lbl" x="78" y="12" text-anchor="middle">ENGINE</text>
+<line class="hid" x1="78" y1="14" x2="78" y2="72"/>
+<text class="lbl" x="150" y="12" text-anchor="middle">RANDOM MODULE</text>
+<line class="hid" x1="150" y1="14" x2="150" y2="72"/>
+<line class="wa" x1="22" y1="20" x2="149.6" y2="20"/>
+<line class="wa" x1="78" y1="30" x2="149.6" y2="30"/>
+<text class="lbl-s" x="114" y="28.7" text-anchor="middle">GETSTATE: SAVE G</text>
+<line class="wa" x1="78" y1="38" x2="149.6" y2="38"/>
+<text class="lbl-s" x="114" y="36.7" text-anchor="middle">SETSTATE: LOAD ENGINE STATE E</text>
+<line class="wa" x1="78" y1="46" x2="149.6" y2="46"/>
+<text class="lbl-s" x="114" y="44.7" text-anchor="middle">GENERATORS DRAW VALUES FROM E</text>
+<line class="wa" x1="78" y1="54" x2="149.6" y2="54"/>
+<text class="lbl-s" x="114" y="52.7" text-anchor="middle">GETSTATE: KEEP E FOR NEXT TICK</text>
+<line class="wa" x1="78" y1="62" x2="149.6" y2="62"/>
+<text class="lbl-s" x="114" y="60.7" text-anchor="middle">SETSTATE: RESTORE G</text>
+<text class="lbl-s" x="50" y="18.7" text-anchor="middle">DRAWS VALUES</text>
+<text class="lbl-s" x="114" y="18.7" text-anchor="middle">STATE BECOMES G</text>
+<rect class="of" x="76.6" y="27" width="2.8" height="38"/>
+<text class="lbl-s" x="75" y="70" text-anchor="end">ENGINE.TICK</text>
+</svg>

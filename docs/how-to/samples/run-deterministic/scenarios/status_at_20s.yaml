@@ -1,0 +1,7 @@
+schema: dkoi.scenario/v1
+name: status_at_20s
+
+assertions:
+  - at: 20s
+    expect:
+      pump_01.status: RUNNING

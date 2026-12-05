@@ -1,0 +1,11 @@
+schema: dkoi.scenario/v1
+name: raise
+params: {to: 5}
+timeline:
+  - at: 2s
+    name: raised
+    set: {pump_01.pressure.target: "${to}"}
+assertions:
+  - within: 15s
+    after: raised
+    expect: {pump_01.pressure: {ge: "${to}"}}

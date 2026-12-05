@@ -1,0 +1,16 @@
+schema: dkoi.device/v1
+id: tank_01
+interval: 1s
+telemetry:
+  valve:                          # a level controller
+    type: float
+    generator: pid
+    setpoint: 50
+    measurement: $prev.level      # the level of the tick before breaks the loop
+    kp: 2
+    ki: 0.5
+  level:                          # the tank it drives
+    type: float
+    generator: first_order
+    input: $.valve
+    tau: 5

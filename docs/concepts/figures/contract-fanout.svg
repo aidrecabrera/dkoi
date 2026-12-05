@@ -1,0 +1,63 @@
+<svg viewBox="0 0 180 112" xmlns="http://www.w3.org/2000/svg">
+<text class="ttl" x="2" y="4">ONE SCHEMA, EVERY OUTPUT</text>
+<path class="box" d="M2,38 L2,49.2 A13,2 0 0 0 28,49.2 L28,38"/>
+<ellipse class="box" cx="15" cy="38" rx="13" ry="2"/>
+<text class="lbl" x="15" y="44.2" text-anchor="middle">SCHEMAS</text>
+<text class="lbl-s" x="15" y="47.8" text-anchor="middle">[YAML]</text>
+<rect class="box" x="36" y="38" width="30" height="11.4"/>
+<text class="lbl-s" x="51" y="42.6" text-anchor="middle">VALIDATE</text>
+<text class="lbl-s" x="51" y="46.2" text-anchor="middle">AND LOAD</text>
+<line class="wa" x1="28" y1="45" x2="35.6" y2="45"/>
+<rect class="box" x="74" y="34" width="36" height="15"/>
+<text class="lbl" x="92" y="38.6" text-anchor="middle">DEVICE MODEL</text>
+<text class="lbl-s" x="92" y="42.2" text-anchor="middle">FIELDS, CONTROLS,</text>
+<text class="lbl-s" x="92" y="45.8" text-anchor="middle">ALARMS, METADATA</text>
+<line class="wa" x1="66" y1="45" x2="73.6" y2="45"/>
+<rect class="panel" x="122" y="6" width="56" height="53"/>
+<text class="lbl-s" x="124" y="10">LIVE TRANSPORTS</text>
+<rect class="panel" x="122" y="62" width="56" height="46"/>
+<text class="lbl-s" x="124" y="66">CONTRACT FILES</text>
+<rect class="box" x="124" y="13" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="17.6" text-anchor="middle">REST</text>
+<rect class="box" x="151" y="13" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="17.6" text-anchor="middle">WEBSOCKET</text>
+<rect class="box" x="124" y="22.4" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="27" text-anchor="middle">MQTT</text>
+<rect class="box" x="151" y="22.4" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="27" text-anchor="middle">JSONL FILE</text>
+<rect class="box" x="124" y="31.8" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="36.4" text-anchor="middle">WEBHOOK</text>
+<rect class="box" x="151" y="31.8" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="36.4" text-anchor="middle">METRICS</text>
+<rect class="box" x="124" y="41.2" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="45.8" text-anchor="middle">MODBUS TCP</text>
+<rect class="box" x="151" y="41.2" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="45.8" text-anchor="middle">OPC UA</text>
+<rect class="box" x="124" y="50.6" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="55.2" text-anchor="middle">KAFKA</text>
+<rect class="box" x="151" y="50.6" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="55.2" text-anchor="middle">INFLUXDB</text>
+<rect class="box" x="124" y="69" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="73.6" text-anchor="middle">OPENAPI</text>
+<rect class="box" x="151" y="69" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="73.6" text-anchor="middle">ASYNCAPI</text>
+<rect class="box" x="124" y="78.4" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="83" text-anchor="middle">OPC UA NODES</text>
+<rect class="box" x="151" y="78.4" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="83" text-anchor="middle">MODBUS MAP</text>
+<rect class="box" x="124" y="87.8" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="92.4" text-anchor="middle">KAFKA TOPICS</text>
+<rect class="box" x="151" y="87.8" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="92.4" text-anchor="middle">INFLUX LINES</text>
+<rect class="box" x="124" y="97.2" width="25" height="7.8"/>
+<text class="lbl-s" x="136.5" y="101.8" text-anchor="middle">CAPABILITIES</text>
+<rect class="box" x="151" y="97.2" width="25" height="7.8"/>
+<text class="lbl-s" x="163.5" y="101.8" text-anchor="middle">PROTOCOLS</text>
+<line class="w" x1="110" y1="45" x2="114" y2="45"/>
+<line class="w" x1="114" y1="32" x2="114" y2="85"/>
+<circle class="dot" cx="114" cy="45" r="0.6"/>
+<line class="wa" x1="114" y1="32" x2="121.6" y2="32"/>
+<line class="wa" x1="114" y1="85" x2="121.6" y2="85"/>
+<text class="lbl-s" x="112.6" y="30.6" text-anchor="end">SERVES</text>
+<text class="lbl-s" x="112.6" y="81" text-anchor="end">EXPORTS</text>
+</svg>

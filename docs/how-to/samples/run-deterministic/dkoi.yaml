@@ -1,0 +1,11 @@
+schema: dkoi.project/v1
+name: deterministic-demo
+
+runtime:
+  tick: 1s
+
+devices:
+  path: ./devices
+
+scenarios:
+  path: ./scenarios

@@ -1,0 +1,8 @@
+schema: dkoi.project/v1
+name: qa-bench
+
+profiles:
+  active: qa
+
+devices:
+  path: ./devices

@@ -1,0 +1,70 @@
+schema: dkoi.device/v1
+id: industrial_pump_01
+kind: centrifugal_pump
+interval: 1.0
+
+telemetry:
+  discharge_pressure:
+    type: float
+    unit: bar
+    generator: target_walk
+    min: 0.0
+    max: 16.0
+    speed: 0.2
+    initial: 6.0
+
+  flow:
+    type: float
+    unit: m3/h
+    generator: target_walk
+    min: 0.0
+    max: 120.0
+    speed: 2.0
+    initial: 80.0
+
+  # the motor draws more current as the flow rises
+  motor_current:
+    type: float
+    unit: A
+    generator: formula
+    expression: "no_load + flow * per_m3h"
+    inputs:
+      no_load: 8.0
+      per_m3h: 0.25
+      flow: $.flow
+
+  # an RMS velocity, as a vibration transmitter reports it, not the raw waveform
+  bearing_vibration_rms:
+    type: float
+    unit: mm/s
+    generator: noise
+    mean: 2.2
+    stddev: 0.15
+
+  status:
+    type: enum
+    generator: state_machine
+    states: [RUNNING, IDLE, FAULT]
+    transitions:
+      RUNNING: {IDLE: 0.05, FAULT: 0.01}
+      IDLE: {RUNNING: 0.5}
+      FAULT: {}
+    initial: RUNNING
+
+controls:
+  flow_setpoint:
+    type: float
+    min: 0.0
+    max: 120.0
+    targets: flow.target
+
+  pressure_setpoint:
+    type: float
+    min: 0.0
+    max: 16.0
+    targets: discharge_pressure.target
+
+metadata:
+  firmware_version: "1.4.2"
+  serial_number: "faker:ean13"
+  mac_address: "faker:mac_address"

@@ -1,0 +1,20 @@
+schema: dkoi.scenario/v1
+name: pressure_rise
+seed: 42
+timeline:
+  - at: 0s
+    set:
+      pump_01.pressure.target: 5.0
+  - at: 5s
+    ramp:
+      over: 20s
+      pump_01.pressure.target: 9.5
+  - at: 12s
+    spike:
+      pump_01.running: {value: false, duration: 3s}
+  - at: 18s
+    dropout: {device: pump_01, duration: 4s}
+assertions:
+  - at: 25s
+    expect:
+      pump_01.pressure.target: 9.5

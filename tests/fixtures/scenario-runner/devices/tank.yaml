@@ -1,0 +1,13 @@
+schema: dkoi.device/v1
+id: tank
+interval: 1s
+telemetry:
+  level:
+    type: int
+    generator: counter
+    start: 0
+    step: 1
+  temp:
+    type: float
+    generator: constant
+    value: 20

@@ -1,0 +1,125 @@
+# Claims of the handbook pages and the tests that prove them. Each text is a sentence, or the end
+# of one, as the page prints it; tests/test_claims.py checks that the page still holds the text and
+# that the test still exists. The README tags its claims inline, since GitHub hides HTML comments.
+docs/concepts/guarantees.md:
+- test: tests/test_bus.py::test_step_out_writes_one_line_per_device_and_tick_and_repeats
+  text: The same files and seed give the same values, `ts` and `seq` on every run, as one JSON line per published sample.
+- test: tests/test_streams.py::test_an_unrelated_edit_keeps_the_values
+  text: 'A field''s values depend on the seed, the device id and the field name only: adding, reordering or renaming other fields leaves them unchanged.'
+- test: tests/test_ticks.py::test_the_clock_does_not_drift_over_a_million_ticks
+  text: 'Time counts whole ticks, so it does not drift: a million ticks of 0.1 s end at exactly 100,000 s.'
+- test: tests/test_clock.py::test_the_manual_clock_holds_still_until_advanced
+  text: Nothing ticks until `POST /clock/advance`, so a client sees the same sequence as `step`.
+- test: tests/test_clock.py::test_the_realtime_clock_keeps_to_the_wall_clock
+  text: Values repeat with a seed, but what a client reads between ticks depends on when it reads.
+- test: tests/test_state.py::test_a_run_from_a_saved_state_repeats_the_original
+  text: A run loaded from a saved state ends with the same outputs as the run that saved it.
+- test: tests/test_payload_conformance.py::test_every_runtime_payload_matches_the_contract
+  text: The payloads match the AsyncAPI and OpenAPI contracts.
+- test: tests/test_live_conformance.py::test_a_live_run_over_the_six_examples_passes
+  text: '`dkoi test-adapters --live` reads every Modbus register, OPC UA node and MQTT message with an independent client and compares it with REST.'
+- test: tests/test_bus.py::test_a_slow_subscriber_loses_its_oldest_events_and_counts_them
+  text: A transport that falls behind loses its oldest ticks, and counts them in `/health` and `/metrics`; it never slows the engine.
+- test: tests/test_modbus_server.py::test_errors_use_modbus_exception_codes
+  text: Exceptions 1, 2, 3, 10 and 11.
+- test: tests/test_modbus_bindings.py::test_every_type_and_word_order_reads_back_with_pymodbus
+  text: Each reads back in pymodbus in the word orders ABCD, CDAB, BADC and DCBA.
+- test: tests/test_modbus_bindings.py::test_adding_a_field_moves_no_existing_address
+  text: '`dkoi.lock.yaml` pins them, so a new field moves no address.'
+- test: tests/test_opcua_typed.py::test_writes_fail_with_the_status_of_the_reason
+  text: NoSecurity, or Basic256Sha256 with a user name and password; AnalogItemType, TwoStateDiscreteType and MultiStateDiscreteType; source timestamps from the simulated time; BadOutOfRange and BadTypeMismatch on refused writes.
+- test: tests/test_opcua_security.py::test_a_user_signs_in_over_basic256sha256
+  text: NoSecurity, or Basic256Sha256 with a user name and password; AnalogItemType, TwoStateDiscreteType and MultiStateDiscreteType; source timestamps from the simulated time; BadOutOfRange and BadTypeMismatch on refused writes.
+- test: tests/test_mqtt_status.py::test_killing_dkoi_leaves_a_retained_offline_status
+  text: A retained status with a last will.
+- test: tests/test_sparkplug.py::test_births_carry_bdseq_aliases_datatypes_and_values
+  text: Births and DDATA by exception.
+- test: tests/test_bench.py::test_six_thousand_devices_load_in_under_two_seconds
+  text: 6,000 devices load in under 2 s on a 4-CPU runner; the figures hold for the machine that measured them.
+docs/concepts/runtime-model.md:
+- test: tests/test_engine.py::test_project_runtime_seed_makes_ticks_repeatable
+  text: Two runs with the same seed, the same schemas and the same number of ticks produce the same values.
+docs/how-to/test-adapters.md:
+- test: tests/test_live_conformance.py::test_a_word_swap_in_the_modbus_encoder_fails_and_names_the_register
+  text: 'Each register, node or device gets a row, and a failed row names the first mismatch, such as `seq 1: read 1.2e-41, REST has 87.5`.'
+- test: tests/test_cli.py::test_validate_prints_github_annotations_on_the_line_of_each_problem
+  text: The action installs dkoi and runs `dkoi validate --format github`, which puts each problem as an annotation on its file and line in the pull request.
+docs/how-to/test-with-pytest.md:
+- test: tests/test_pytest_plugin.py::test_a_test_advances_60_simulated_seconds_and_reads_modbus
+  text: The test raises the pressure setpoint to 11 bar, runs 60 simulated seconds, and checks the alarm.
+- test: tests/test_container.py::test_the_container_serves_the_project_and_its_modbus_registers
+  text: The container mounts the project folder read-only and serves REST on 8000 and Modbus on 5020, at mapped ports.
+docs/how-to/write-an-adapter.md:
+- test: tests/test_plugin_kinds.py::test_the_docs_csv_adapter_runs_under_dkoi_serve_from_its_project_section
+  text: Run `dkoi serve samples/write-an-adapter/project` from the project folder, and the rows appear in `telemetry.csv`.
+docs/reference/adapters.md:
+- test: tests/test_sparkplug.py::test_ndeath_is_the_will_with_the_births_bdseq
+  text: The Eclipse Sparkplug TCK runs as a HiveMQ extension, and no one has run it against dkoi yet.
+docs/reference/cli.md:
+- test: tests/test_init.py::test_a_fresh_project_passes_strict_validation_and_its_scenario
+  text: It refuses to overwrite a file without `--force`.
+- test: tests/test_versions.py::test_validate_names_the_newest_release_and_the_keys_that_need_it
+  text: It also prints up to three of the keys from that release.
+- test: tests/test_diff.py::test_renaming_a_field_lists_each_breaking_change_and_fails
+  text: A field renamed from `pressure` to `pressure_bar` is breaking in all three contracts; a field added to a project with a lockfile is additive only.
+- test: tests/test_dkoi_test.py::test_a_failing_scenario_exits_1_with_a_junit_failure_and_a_101_tick_trace
+  text: The command exits with code 1 when a scenario fails, and with code 2 for an unknown scenario.
+- test: tests/test_compose.py::test_seeds_report_an_assertion_near_the_noise_band_as_seed_dependent
+  text: A threshold that sits inside the noise band of a signal is the usual cause.
+- test: tests/test_standards.py::test_an_opc_ua_stack_imports_the_nodeset_with_every_variable_typed
+  text: An OPC UA stack imports the NodeSet2 file with every variable typed as in the node map.
+- test: tests/test_standards.py::test_each_thing_description_is_valid_against_the_w3c_schema
+  text: Each Thing Description is valid against the W3C TD 1.1 JSON Schema, and its forms point at the REST routes.
+- test: tests/test_nodeset_import.py::test_the_exported_nodeset_of_an_imported_device_has_the_same_variables_and_data_types
+  text: So `dkoi export nodeset2` of the new device has the same variables and data types.
+- test: tests/test_nodeset_import.py::test_the_skeleton_passes_strict_validation_and_the_skipped_method_is_reported
+  text: The command prints a note for each node it skips, such as a method.
+- test: tests/test_fit.py::test_record_writes_each_matching_message_as_a_json_line
+  text: The file stays on the machine that runs the command.
+- test: tests/test_fit.py::test_fitting_an_hour_of_a_known_device_recovers_sigma_and_rates_within_10_percent
+  text: From one hour of a known device sampled at 0.1 s, the fit recovers sigma, the noise, the flip rate and every transition rate within 10 %.
+- test: tests/test_cli.py::test_the_bash_completion_script_completes_commands_in_bash
+  text: Before 1.6 the script asked for completions in a form that dkoi did not answer, so it completed nothing.
+docs/reference/device-schema.md:
+- test: tests/test_alarm_behavior.py::test_on_delay_activates_exactly_50_ticks_after_the_crossing
+  text: Each change of state, `raised`, `cleared` or `acked`, goes out as an event with the `ts` and `seq` of the tick that follows it.
+docs/reference/mqtt-topics.md:
+- test: tests/test_mqtt_status.py::test_killing_dkoi_leaves_a_retained_offline_status
+  text: The broker publishes the offline state as the last will when dkoi dies, within 1.5 times `keepalive`.
+docs/reference/payloads.md:
+- test: tests/test_protobuf_typed.py::test_protoc_compiles_the_export_and_its_classes_decode_the_json_values
+  text: The protobuf format stores every number as a double, so an integer returns as a float; the protobuf-typed format keeps an integer field as `int64`.
+docs/reference/plugin-api.md:
+- test: tests/test_plugin_kinds.py::test_a_plugin_that_raises_is_a_warning_and_validate_still_works
+  text: Since 1.5, the loader skips a plugin that fails to load or sets an `api_version` above `DKOI_PLUGIN_API`.
+docs/reference/rest-api.md:
+- test: tests/test_state.py::test_step_saves_and_starts_from_a_state
+  text: '`dkoi step --save-state FILE` and `--from-state FILE` do the same from the command line.'
+- test: tests/test_auth.py::test_with_a_token_a_request_without_it_gets_401
+  text: '`transports.rest.cors_origins` lists browser origins, besides `localhost`, that may call the API.'
+- test: tests/test_ui.py::test_without_a_build_it_says_how_to_make_one
+  text: In a source checkout, build it first with `cd console && npm run build:ui`; until then `/ui/` answers 404 with that hint.
+- test: tests/test_scenario_runner.py::test_the_status_marks_each_timeline_step_once_it_applies
+  text: '`traces` maps the index of each failed assertion to its trace route, and each assertion result holds the `tick` that decided it.'
+- test: tests/test_scenario_runner.py::test_a_failed_assertion_links_a_trace_of_the_ticks_around_it
+  text: The route answers 404 for an assertion that has not failed, and after a reset.
+- test: tests/test_scenario_runner.py::test_a_fault_started_from_the_api_holds_the_field_for_its_duration
+  text: The route answers 404 for an unknown device, and 422 for a fault that the scenario schema rejects, such as a signal fault without a field.
+docs/reference/scenario-schema.md:
+- test: tests/test_faults.py::test_a_modbus_exception_answers_its_code_for_seq_101_to_150
+  text: 'Each fault names its `device`, its `kind` and its `duration`:'
+- test: tests/test_assertions.py::test_a_narrowed_range_fails_with_the_value_and_the_tick
+  text: A failed operator names the target, its value, the scenario tick and the reason, such as `pump_01.pressure=6.12 at tick 300 not in [6.4, 6.5]`.
+- test: tests/test_observe.py::test_a_system_under_test_with_a_higher_threshold_fails_and_says_why
+  text: A failure says what it waited for and how many items the channel received in the window, such as `no message on alerts matching $.device == 'pump_01' and $.level == 'HIGH' within 5s after alarm:pump_01.high_pressure (0 messages observed)`.
+- test: tests/test_compose.py::test_validate_reports_a_broken_composition
+  text: An include cycle, an unknown scenario or a parameter that the included scenario does not declare stops the load.
+- test: tests/test_compose.py::test_an_included_scenario_runs_at_its_offset_with_its_parameters
+  text: 'This scenario runs the `raise` scenario twice, at 10 s with the value 8 and at 20 s with the value 9:'
+docs/reference/telemetry-generators.md:
+- test: tests/test_formulas.py::test_a_formula_sees_this_ticks_value_of_a_formula_declared_after_it
+  text: Read one side with `$prev` to break the cycle.
+- test: tests/test_blocks.py::test_a_pid_on_a_first_order_plant_settles_within_2_percent_by_60_s
+  text: The controller reads the level of the tick before, which breaks the loop
+- test: tests/test_replay_time.py::test_a_thousand_replicas_parse_the_file_once_and_share_its_values
+  text: 'With `scale: 1000`, dkoi still reads a file once.'

@@ -1,0 +1,33 @@
+schema: dkoi.device/v1
+id: pump_01
+kind: pump
+site: plant_a
+line: water_loop
+interval: 1s
+
+telemetry:
+  pressure:
+    type: float
+    unit: bar
+    generator: target_walk
+    min: 0
+    max: 10
+    speed: 0.2
+    initial: 4.5
+
+  compressor:
+    type: str
+    generator: constant
+    value: "OFF"
+
+controls:
+  set_pressure:
+    type: float
+    target: pressure.target
+    min: 0
+    max: 10
+
+  set_compressor:
+    type: enum
+    allowed: ["ON", "OFF"]
+    target: compressor.current

@@ -1,0 +1,12 @@
+schema: dkoi.project/v1
+name: scenario-how-to
+
+runtime:
+  tick: 1s
+
+devices:
+  path: ./devices
+
+scenarios:
+  path: ./scenarios
+  default: pump_fault

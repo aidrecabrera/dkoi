@@ -1,0 +1,9 @@
+schema: dkoi.scenario/v1
+name: faults
+# docs:region faults
+timeline:
+  - at: 10s
+    fault: {device: pump_01, kind: modbus_exception, code: 4, duration: 5s}
+  - at: 20s
+    fault: {device: pump_01, kind: stuck, field: pressure, duration: 10s}
+# docs:end-region

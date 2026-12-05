@@ -1,0 +1,15 @@
+{
+  "type": "device.telemetry.updated",
+  "version": 1,
+  "ts": "2026-11-01T18:42:55.204256+00:00",
+  "payload": {
+    "telemetry": {
+      "battery_soc": 76.0,
+      "tire_pressure_psi": 35.0,
+      "motor_temperature_c": 63.0,
+      "ignition_state": "PARKED",
+      "vehicle_class": "delivery_van"
+    }
+  },
+  "deviceId": "fleet_vehicle_01"
+}

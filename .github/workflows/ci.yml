@@ -1,0 +1,112 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    env:
+      MYPY_ARGS: --python-version ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      # the MQTT TLS tests run a real broker; they are skipped where it is missing
+      - run: sudo apt-get update && sudo apt-get install -y mosquitto
+      - run: make sync
+      - run: make check
+      - run: uv run dkoi validate schemas
+      - run: uv run dkoi test-adapters schemas --runtime --ticks 2000 --seed 1
+      - run: uv run dkoi test-adapters schemas --live --live-ticks 20 --seed 1
+
+  console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: console/package-lock.json
+      - run: make sync
+      - run: npm ci
+        working-directory: console
+      - run: npm run lint
+        working-directory: console
+      - run: npm test
+        working-directory: console
+      # regenerates the contracts and fails when console/src/lib/generated is stale
+      - run: make check-contracts
+      # the console that dkoi serve ships at /ui: build it, serve it, and drive it with Chromium
+      - run: npm run build:ui
+        working-directory: console
+      - run: npx playwright install --with-deps chromium
+        working-directory: console
+      - run: |
+          uv run dkoi serve schemas --host 127.0.0.1 --port 8000 &
+          for i in $(seq 1 50); do curl -sf http://127.0.0.1:8000/health && break; sleep 0.2; done
+          DKOI_URL=http://127.0.0.1:8000 npm run smoke:ui --prefix console
+          # the scenario runner page, against a project with a manual clock and a failing assertion
+          uv run dkoi serve tests/fixtures/scenario-runner --host 127.0.0.1 --port 8001 &
+          for i in $(seq 1 50); do curl -sf http://127.0.0.1:8001/health && break; sleep 0.2; done
+          DKOI_URL=http://127.0.0.1:8001 npm run smoke:scenarios --prefix console
+          # the served build holds no mock data; a demo build shows its label on every page
+          test -z "$(grep -rl demo_pump_01 src/dkoi/ui)"
+          (cd console && npm run build:ui:demo)
+          DKOI_SMOKE_DEMO=1 DKOI_URL=http://127.0.0.1:8000 npm run smoke:ui --prefix console
+
+  docs-samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      # the MQTT samples run a real broker and its clients
+      - run: sudo apt-get update && sudo apt-get install -y mosquitto mosquitto-clients
+      - run: make sync
+      # fails when a sample's documented output or exit status changes
+      - run: make docs-samples
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        with:
+          path: examples/sut
+          test: "false"
+      # a broken schema must fail the action, with an annotation on its line
+      - run: mkdir -p build/broken && cp docs/how-to/samples/troubleshoot/broken/pump.yaml build/broken/
+      - id: broken
+        continue-on-error: true
+        uses: ./
+        with:
+          path: build/broken
+      - run: test "${{ steps.broken.outcome }}" = failure
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: docker build -t dkoi:ci .
+      # the unpacked image must stay under 250 MB
+      - run: |
+          size=$(docker run --rm --entrypoint sh dkoi:ci -c "du -sxm / 2>/dev/null | tail -1 | cut -f1")
+          echo "image: ${size} MB"
+          test "$size" -lt 250
+      - run: make sync
+      - run: uv run pytest tests/test_container.py
+        env:
+          DKOI_TEST_IMAGE: dkoi:ci

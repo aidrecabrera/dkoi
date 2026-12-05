@@ -1,0 +1,41 @@
+<svg viewBox="0 0 180 112" xmlns="http://www.w3.org/2000/svg">
+<text class="ttl" x="2" y="4">ONE ENGINE TICK</text>
+<rect class="box" x="13" y="8" width="64" height="9" rx="4.5"/>
+<text class="lbl-s" x="45" y="13.6" text-anchor="middle">TICK (STEP)</text>
+<line class="wa" x1="45" y1="17" x2="45" y2="21.6"/>
+<rect class="box" x="13" y="22" width="64" height="9"/>
+<text class="lbl-s" x="45" y="27.6" text-anchor="middle">LOAD RANDOM STATE IF SEEDED</text>
+<rect class="panel" x="6" y="36" width="78" height="54"/>
+<text class="lbl-s" x="8" y="40">FOR EACH DEVICE</text>
+<line class="wa" x1="45" y1="31" x2="45" y2="41.6"/>
+<path class="box" d="M45,42 L67,49 L45,56 L23,49 Z"/>
+<text class="lbl-s" x="45" y="50" text-anchor="middle">IN DROPOUT?</text>
+<line class="wa" x1="45" y1="56" x2="45" y2="61.6"/>
+<text class="lbl-s" x="46.4" y="60.4">NO</text>
+<rect class="box" x="13" y="62" width="64" height="9"/>
+<text class="lbl-s" x="45" y="67.6" text-anchor="middle">ADVANCE EACH GENERATOR</text>
+<line class="wa" x1="45" y1="71" x2="45" y2="75.6"/>
+<rect class="box" x="13" y="76" width="64" height="9"/>
+<text class="lbl-s" x="45" y="81.6" text-anchor="middle">EVALUATE FORMULAS, ALARMS</text>
+<polyline class="wa" points="67,49 80,49 80,94 45,94 45,97.6"/>
+<text class="lbl-s" x="68.4" y="47.7">YES</text>
+<line class="w" x1="45" y1="85" x2="45" y2="94"/>
+<circle class="dot" cx="45" cy="94" r="0.6"/>
+<rect class="box" x="13" y="98" width="64" height="9"/>
+<text class="lbl-s" x="45" y="103.6" text-anchor="middle">ADD STEP TO ELAPSED TIME</text>
+<polyline class="wa" points="77,102.5 92,102.5 92,12.5 102.6,12.5"/>
+<rect class="box" x="103" y="8" width="64" height="9"/>
+<text class="lbl-s" x="135" y="13.6" text-anchor="middle">APPLY DUE SCENARIO STEPS</text>
+<line class="wa" x1="135" y1="17" x2="135" y2="21.6"/>
+<rect class="box" x="103" y="22" width="64" height="9"/>
+<text class="lbl-s" x="135" y="27.6" text-anchor="middle">APPLY ACTIVE RAMPS, SPIKES</text>
+<line class="wa" x1="135" y1="31" x2="135" y2="35.6"/>
+<rect class="box" x="103" y="36" width="64" height="9"/>
+<text class="lbl-s" x="135" y="41.6" text-anchor="middle">EVALUATE DUE ASSERTIONS</text>
+<line class="wa" x1="135" y1="45" x2="135" y2="49.6"/>
+<rect class="box" x="103" y="50" width="64" height="9"/>
+<text class="lbl-s" x="135" y="55.6" text-anchor="middle">SAVE RANDOM STATE IF SEEDED</text>
+<line class="wa" x1="135" y1="59" x2="135" y2="63.6"/>
+<rect class="box" x="103" y="64" width="64" height="9" rx="4.5"/>
+<text class="lbl-s" x="135" y="69.6" text-anchor="middle">RETURN STATE SNAPSHOT</text>
+</svg>

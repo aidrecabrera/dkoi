@@ -1,0 +1,73 @@
+schema: dkoi.device/v1
+# docs:region identity
+id: pump_01
+kind: pump
+site: north-campus
+area: utilities
+line: cooling
+interval: 1s
+tags: [critical, cooling]
+metadata:
+  firmware_version: "1.4.2"
+  serial_number: "faker:ean13"
+# docs:end-region
+
+telemetry:
+  # docs:region telemetry
+  flow_rate:
+    type: float
+    generator: random_walk
+    min: 0.0
+    max: 100.0
+    step: 1.2
+    initial: 45.0
+    unit: L/min
+
+  temperature:
+    type: float
+    generator: target_walk
+    min: 10.0
+    max: 90.0
+    speed: 0.5
+    initial: 55.0
+    unit: degC
+
+  status:
+    type: enum
+    generator: state_machine
+    states: [RUNNING, IDLE, FAULT]
+    transitions:
+      RUNNING: {IDLE: 0.05, FAULT: 0.01}
+      IDLE: {RUNNING: 0.5}
+      FAULT: {}
+    initial: IDLE
+  # docs:end-region
+
+controls:
+  # docs:region controls
+  speed_setpoint:
+    type: float
+    targets: flow_rate
+    min: 0.0
+    max: 100.0
+
+  emergency_stop:
+    type: enum
+    effects:
+      status.current: FAULT
+  # docs:end-region
+
+alarms:
+  # docs:region alarms
+  high_temp:
+    condition: temperature > 80
+    severity: critical
+
+  pump_stopped:
+    condition: flow_rate <= 0
+    severity: warning
+
+  motor_fault:
+    condition: status == FAULT
+    severity: critical
+  # docs:end-region

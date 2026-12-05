@@ -1,0 +1,12 @@
+schema: dkoi.device/v1
+id: pump_01
+interval: 1s
+telemetry:
+  flow:
+    type: float
+    generator: random_walk
+    min: 0
+    max: 50
+    sigma: 0.5
+    bindings:
+      modbus: {table: input, address: 100, type: float32}

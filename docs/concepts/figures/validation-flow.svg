@@ -1,0 +1,43 @@
+<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+<text class="ttl" x="2" y="4">DKOI VALIDATE</text>
+<rect class="box" x="35" y="8" width="50" height="9" rx="4.5"/>
+<text class="lbl-s" x="60" y="13.6" text-anchor="middle">VALIDATE TARGET</text>
+<line class="wa" x1="60" y1="17" x2="60" y2="21.6"/>
+<path class="box" d="M60,22 L82,29 L60,36 L38,29 Z"/>
+<text class="lbl-s" x="60" y="30" text-anchor="middle">A FILE?</text>
+<polyline class="wa" points="82,29 128,29 128,33.6"/>
+<text class="lbl-s" x="83.4" y="27.7">YES</text>
+<path class="box" d="M128,34 L152,41 L128,48 L104,41 Z"/>
+<text class="lbl-s" x="128" y="42" text-anchor="middle">SCHEMA KEY?</text>
+<polyline class="wa" points="152,41 164,41 164,55.6"/>
+<text class="lbl-s" x="153.4" y="39.7">SCENARIO</text>
+<rect class="box" x="150" y="56" width="28" height="9"/>
+<text class="lbl-s" x="164" y="61.6" text-anchor="middle">PARSE SCENARIO</text>
+<line class="wa" x1="128" y1="48" x2="128" y2="55.6"/>
+<text class="lbl-s" x="129.4" y="53.4">DEVICE</text>
+<rect class="box" x="110" y="56" width="36" height="9"/>
+<text class="lbl-s" x="128" y="61.6" text-anchor="middle">PARSE ONE DEVICE</text>
+<polyline class="wa" points="104,41 96,41 96,72 85.4,72"/>
+<text class="lbl-s" x="97.4" y="47">PROJECT</text>
+<line class="wa" x1="60" y1="36" x2="60" y2="41.6"/>
+<text class="lbl-s" x="61.4" y="40.4">NO</text>
+<path class="box" d="M60,42 L84,49 L60,56 L36,49 Z"/>
+<text class="lbl-s" x="60" y="50" text-anchor="middle">PROJECT FILE?</text>
+<line class="wa" x1="60" y1="56" x2="60" y2="67.6"/>
+<text class="lbl-s" x="61.4" y="62.4">YES</text>
+<rect class="box" x="35" y="68" width="50" height="9"/>
+<text class="lbl-s" x="60" y="73.6" text-anchor="middle">LOAD PROJECT, ITS FOLDERS</text>
+<polyline class="wa" points="36,49 14,49 14,86 34.6,86"/>
+<text class="lbl-s" x="34.6" y="47.7" text-anchor="end">NO</text>
+<rect class="box" x="35" y="82" width="50" height="9"/>
+<text class="lbl-s" x="60" y="87.6" text-anchor="middle">PARSE EACH *.YAML DEVICE</text>
+<line class="wa" x1="60" y1="77" x2="60" y2="81.6"/>
+<line class="wa" x1="60" y1="91" x2="60" y2="95.6"/>
+<rect class="box" x="28" y="96" width="64" height="9"/>
+<text class="lbl-s" x="60" y="101.6" text-anchor="middle">CHECK GENERATORS, CONTROLS, ALARMS</text>
+<polyline class="wa" points="128,65 128,100.5 92.4,100.5"/>
+<polyline class="wa" points="164,65 164,100.5 128.4,100.5"/>
+<line class="wa" x1="60" y1="105" x2="60" y2="109.6"/>
+<rect class="box" x="28" y="110" width="64" height="9" rx="4.5"/>
+<text class="lbl-s" x="60" y="115.6" text-anchor="middle">PRINT ISSUES; EXIT 1 IF ANY, ELSE 0</text>
+</svg>

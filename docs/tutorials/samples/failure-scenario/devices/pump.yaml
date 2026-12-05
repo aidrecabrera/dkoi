@@ -1,0 +1,40 @@
+schema: dkoi.device/v1
+id: pump_01
+kind: centrifugal-pump
+interval: 1s
+
+telemetry:
+  pressure_bar:
+    type: float
+    generator: target_walk
+    min: 0.0
+    max: 10.0
+    speed: 0.5
+    initial: 5.0
+
+  temperature_c:
+    type: float
+    generator: constant
+    value: 45.0
+
+  status:
+    type: enum
+    generator: state_machine
+    states: [RUNNING, IDLE, FAULT]
+    transitions:
+      RUNNING: {IDLE: 0.02}
+      IDLE: {RUNNING: 0.4}
+      FAULT: {}
+    initial: RUNNING
+
+controls:
+  pressure_setpoint:
+    type: float
+    targets: pressure_bar.target
+    min: 0
+    max: 10
+
+alarms:
+  high_temp:
+    condition: temperature_c > 85
+    severity: critical

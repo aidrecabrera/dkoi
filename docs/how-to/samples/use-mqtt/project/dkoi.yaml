@@ -1,0 +1,13 @@
+schema: dkoi.project/v1
+name: plant-a
+
+devices:
+  path: ./devices
+
+transports:
+  mqtt:
+    enabled: true
+    url: mqtt://localhost:1883
+    topic_prefix: factory1
+    telemetry_topic: "{prefix}/{site}/{line}/{kind}/{device}/telemetry"
+    qos: 1

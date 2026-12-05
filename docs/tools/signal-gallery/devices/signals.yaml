@@ -1,0 +1,138 @@
+# One field for each built-in generator. docs/tools/signal_traces.py runs this
+# device for 60 ticks of 1 s and saves the values that the README plots show.
+id: signal_gallery
+interval: 1.0
+
+telemetry:
+  nominal_voltage:
+    type: float
+    unit: V
+    generator: constant
+    value: 230.0
+
+  energy_register:
+    type: float
+    unit: Wh
+    generator: counter
+    start: 0.0
+    step: 0.5
+
+  tank_level:
+    type: float
+    unit: "%"
+    generator: random_walk
+    min: 0.0
+    max: 100.0
+    step: 12.0
+
+  room_temperature:
+    type: float
+    unit: degC
+    generator: target_walk
+    min: 10.0
+    max: 30.0
+    speed: 0.2
+    initial: 18.0
+
+  mains_voltage:
+    type: float
+    unit: V
+    generator: sine_wave
+    amplitude: 325.0
+    frequency: 0.05
+
+  load_current:
+    type: float
+    unit: A
+    generator: sine_wave
+    amplitude: 1.4
+    frequency: 0.05
+
+  timer_count:
+    type: float
+    generator: sawtooth
+    min: 0.0
+    max: 1000.0
+    period: 20
+
+  pwm_output:
+    type: int
+    generator: square_wave
+    low: 0
+    high: 1
+    period: 20
+    duty_cycle: 0.25
+
+  adc_reading:
+    type: float
+    generator: noise
+    mean: 2048.0
+    stddev: 6.0
+
+  motion:
+    type: bool
+    generator: boolean_flap
+    probability: 0.1
+
+  supply_surge:
+    type: float
+    unit: V
+    generator: spike
+    base: 230.0
+    spike: 800.0
+    probability: 0.05
+    duration: 2
+
+  link_rssi:
+    type: float
+    unit: dBm
+    generator: dropout
+    normal: -60.0
+    value: -100.0
+    probability: 0.05
+    duration: 4
+
+  zone_setpoint:
+    type: float
+    unit: degC
+    generator: schedule
+    events:
+      - {at: 0, value: 16.0}
+      - {at: 15, value: 21.0}
+      - {at: 45, value: 16.0}
+
+  machine_state:
+    type: enum
+    generator: state_machine
+    states: [IDLE, EXECUTE, ABORTED]
+    transitions:
+      IDLE: {EXECUTE: 0.15}
+      EXECUTE: {IDLE: 0.08, ABORTED: 0.04}
+      ABORTED: {IDLE: 0.2}
+
+  power:
+    type: float
+    unit: W
+    generator: formula
+    expression: "$.mains_voltage * $.load_current"
+
+  historian_flow:
+    type: float
+    unit: m3/h
+    generator: replay_csv
+    path: ../flow.csv
+    field: flow
+
+  recorded_temperature:
+    type: float
+    unit: degC
+    generator: replay_jsonl
+    path: ../recording.jsonl
+    field: room_temperature
+
+controls:
+  setpoint:
+    type: float
+    min: 10.0
+    max: 30.0
+    targets: room_temperature.target

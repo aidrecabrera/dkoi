@@ -1,0 +1,51 @@
+name: dkoi
+description: Validate dkoi schemas with inline annotations, classify contract changes, and run the scenarios.
+branding:
+  icon: cpu
+  color: blue
+inputs:
+  path:
+    description: Project file, project folder, or folder of device schemas.
+    required: true
+  strict:
+    description: Fail on warnings as well as errors.
+    default: "false"
+  base:
+    description: A git ref, such as origin/main; dkoi diff then fails on breaking contract changes against it.
+    default: ""
+  test:
+    description: Run dkoi test and write dkoi-junit.xml.
+    default: "false"
+  version:
+    description: The dkoi version to install from PyPI; empty installs the version of this action.
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+    - name: Install dkoi
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.version }}" ]; then
+          python -m pip install "dkoi==${{ inputs.version }}"
+        else
+          python -m pip install "${{ github.action_path }}"
+        fi
+    - name: dkoi validate
+      shell: bash
+      run: |
+        strict=""
+        if [ "${{ inputs.strict }}" = "true" ]; then strict="--strict"; fi
+        dkoi validate "${{ inputs.path }}" --format github $strict
+    - name: dkoi diff
+      if: inputs.base != ''
+      shell: bash
+      run: |
+        git fetch --no-tags --depth=1 origin "${{ inputs.base }}" 2>/dev/null || true
+        dkoi diff "${{ inputs.path }}" --base "${{ inputs.base }}" --fail-on breaking | tee -a "$GITHUB_STEP_SUMMARY"
+    - name: dkoi test
+      if: inputs.test == 'true'
+      shell: bash
+      run: dkoi test "${{ inputs.path }}" --junit dkoi-junit.xml

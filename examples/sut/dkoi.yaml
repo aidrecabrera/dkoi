@@ -1,0 +1,14 @@
+schema: dkoi.project/v1
+name: sut_reference
+runtime:
+  tick: 0.1s
+  speed: 4          # four simulated seconds per wall second
+  seed: 7
+transports:
+  rest:
+    host: 127.0.0.1
+    port: 18321
+  modbus:
+    enabled: true
+    host: 127.0.0.1
+    port: 15321

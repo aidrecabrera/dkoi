@@ -1,0 +1,14 @@
+schema: dkoi.project/v1
+name: cooling-pump-station
+
+runtime:
+  tick: 1s
+
+devices:
+  path: ./devices
+
+transports:
+  file:
+    enabled: true
+    path: pump-station-telemetry.jsonl
+    include_metadata: true

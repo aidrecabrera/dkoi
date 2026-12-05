@@ -1,0 +1,65 @@
+schema: dkoi.device/v1
+id: pump_01
+interval: 1s
+
+telemetry:
+  room_temperature:
+    type: float
+    generator: target_walk
+    min: 10.0
+    max: 40.0
+    speed: 0.5
+    initial: 22.0
+
+  fan_vibration:
+    type: float
+    generator: sine_wave
+    amplitude: 2.0
+    frequency: 0.5
+    active_only: true
+
+  operating_mode:
+    type: enum
+    generator: constant
+    value: AUTO
+
+  status:
+    type: enum
+    generator: state_machine
+    states: [RUNNING, IDLE, FAULT]
+    transitions:
+      RUNNING: {IDLE: 0.05}
+      IDLE: {RUNNING: 0.5}
+      FAULT: {}
+    initial: IDLE
+
+controls:
+  # docs:region setpoint
+  temperature_setpoint:
+    type: float
+    targets: room_temperature.target
+    min: 10.0
+    max: 40.0
+  # docs:end-region
+
+  # docs:region fan
+  fan_enable:
+    type: enum
+    allowed: ["ON", "OFF"]
+    targets: fan_vibration.active
+  # docs:end-region
+
+  # docs:region mode
+  mode:
+    type: enum
+    allowed: [COOLING, HEATING, AUTO, "OFF"]
+    targets: operating_mode.current
+  # docs:end-region
+
+  # docs:region effects
+  emergency_stop:
+    type: enum
+    effects:
+      fan_vibration.active: "OFF"
+      status.current: FAULT
+  # docs:end-region

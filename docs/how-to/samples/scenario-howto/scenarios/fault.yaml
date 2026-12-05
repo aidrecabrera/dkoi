@@ -1,0 +1,61 @@
+schema: dkoi.scenario/v1
+name: pump_fault
+seed: 42
+
+timeline:
+  # docs:region set-target
+  - at: 0s
+    set:
+      pump_01.flow_rate.target: 80.0
+  # docs:end-region
+
+  # docs:region ramp
+  - at: 3s
+    ramp:
+      over: 4s
+      pump_01.flow_rate.target: 100.0
+  # docs:end-region
+
+  # docs:region spike
+  - at: 5s
+    spike:
+      pump_01.temperature.current:
+        value: 80.0
+        duration: 2s
+  # docs:end-region
+
+  - at: 8s
+    set:
+      pump_01.status.current: FAULT
+
+  # docs:region dropout
+  - at: 10s
+    dropout:
+      device: pump_01
+      duration: 2s
+  # docs:end-region
+
+assertions:
+  # docs:region assertions
+  - at: 0s
+    expect:
+      pump_01.status: RUNNING
+
+  - at: 6s
+    expect:
+      pump_01.temperature: 80.0
+
+  - at: 7s
+    expect:
+      pump_01.temperature: 45.0
+
+  - at: 8s
+    expect:
+      pump_01.flow_rate.target: 100.0
+      pump_01.status: FAULT
+
+  # the dropout holds the device still, so the fault stays
+  - at: 11s
+    expect:
+      pump_01.status: FAULT
+  # docs:end-region

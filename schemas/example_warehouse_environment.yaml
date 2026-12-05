@@ -1,0 +1,68 @@
+schema: dkoi.device/v1
+id: warehouse_env_01
+interval: 1.0
+
+telemetry:
+  aisle_temperature_c:
+    type: float
+    generator: target_walk
+    min: 10.0
+    max: 28.0
+    speed: 0.25
+    initial: 18.5
+
+  relative_humidity_pct:
+    type: float
+    generator: random_walk
+    min: 25.0
+    max: 85.0
+    step: 0.7
+    initial: 46.0
+
+  pm25_ugm3:
+    type: float
+    generator: random_walk
+    min: 0.0
+    max: 75.0
+    step: 1.2
+    initial: 8.0
+
+  ventilation_vibration:
+    type: float
+    generator: sine_wave
+    amplitude: 0.5
+    frequency: 0.05  # one cycle per 20 s; a 1 s tick cannot sample above 0.5 Hz
+    noise: 0.02
+    active_only: true
+
+  ventilation_state:
+    type: enum
+    generator: state_machine
+    states: ["OFF", VENTILATING, PURGE, FAULT]
+    transitions:
+      "OFF": {VENTILATING: 0.18}
+      VENTILATING: {PURGE: 0.07, "OFF": 0.03, FAULT: 0.01}
+      PURGE: {VENTILATING: 0.45, "OFF": 0.02}
+      FAULT: {}
+    initial: "OFF"
+
+controls:
+  temperature_setpoint:
+    type: float
+    targets: aisle_temperature_c.target
+
+  fan_enable:
+    type: enum
+    allowed: ["ON", "OFF"]
+    targets: ventilation_vibration.active
+
+  ventilation_mode:
+    type: enum
+    allowed: ["OFF", VENTILATING, PURGE, FAULT]
+    targets: ventilation_state.current
+
+metadata:
+  site_name: Central Distribution Center
+  warehouse_zone: A3
+  firmware_version: "2.8.0"
+  controller_id: "faker:mac_address"

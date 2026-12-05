@@ -1,0 +1,66 @@
+schema: dkoi.device/v1
+id: manufacturing_line_01
+interval: 1.0
+
+telemetry:
+  line_speed_mpm:
+    type: float
+    generator: target_walk
+    min: 20.0
+    max: 120.0
+    speed: 2.0
+    initial: 68.0
+
+  spindle_vibration:
+    type: float
+    generator: sine_wave
+    amplitude: 1.2
+    frequency: 0.05  # one cycle per 20 s; a 1 s tick cannot sample above 0.5 Hz
+    noise: 0.05
+    active_only: true
+
+  coolant_temperature_c:
+    type: float
+    generator: random_walk
+    min: 18.0
+    max: 42.0
+    step: 0.3
+    initial: 26.0
+
+  machine_state:
+    type: enum
+    generator: state_machine
+    states: [STOPPED, STARTING, RUNNING, PAUSED, FAULT]
+    transitions:
+      STOPPED: {STARTING: 0.15}
+      STARTING: {RUNNING: 0.65, FAULT: 0.02}
+      RUNNING: {PAUSED: 0.08, FAULT: 0.02, STOPPED: 0.01}
+      PAUSED: {RUNNING: 0.4, STOPPED: 0.12}
+      FAULT: {}
+    initial: STOPPED
+
+  recipe_name:
+    type: enum
+    generator: constant
+    value: PACK_A
+
+controls:
+  line_speed_setpoint:
+    type: float
+    targets: line_speed_mpm.target
+
+  machine_mode:
+    type: enum
+    allowed: [STOPPED, STARTING, RUNNING, PAUSED, FAULT]
+    targets: machine_state.current
+
+  spindle_enable:
+    type: enum
+    allowed: ["ON", "OFF"]
+    targets: spindle_vibration.active
+
+metadata:
+  plant: North Assembly Plant
+  line: Packaging Line 2
+  controller_firmware: "6.1.0"
+  plc_id: "faker:uuid4"
